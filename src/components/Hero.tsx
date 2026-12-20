@@ -11,17 +11,19 @@ const cutoutSrcSet = "/img/ayush-cutout-560.webp 560w, /img/ayush-cutout-720.web
 const cutoutSizes = "(min-width: 1024px) 560px, 90vw";
 
 /** The dark card from the first version: your face, your full name, one tap to talk. */
+// The card is its own container: when it is narrower than 14rem inside (very large text on a small phone),
+// the photo and arrow step aside so the words fit.
 function TalkCard() {
   return (
-    <TalkLink className="group w-full max-w-md items-center gap-4 rounded-3xl bg-ink p-3 pr-4 text-paper shadow-soft transition-transform hover:-translate-y-1">
+    <TalkLink className="group @container w-full max-w-md items-center gap-4 rounded-3xl bg-ink p-3 pr-4 text-paper shadow-soft transition-transform hover:-translate-y-1">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/img/ayush-face-192.webp" alt="" width={192} height={192} className="size-16 shrink-0 rounded-2xl object-cover" />
-      <span className="min-w-0 flex-1">
+      <img src="/img/ayush-face-192.webp" alt="" width={192} height={192} className="size-16 shrink-0 rounded-2xl object-cover @max-[14rem]:hidden" />
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         <span className="block text-sm text-paper/70">Let&rsquo;s talk about your app</span>
         <span className="block font-display text-xl font-bold leading-tight">{site.name}</span>
         <span className="block text-sm text-paper/70">{site.role}</span>
       </span>
-      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-ink transition-transform duration-300 group-hover:rotate-45" aria-hidden="true">
+      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent @max-[14rem]:hidden text-ink transition-transform duration-300 group-hover:rotate-45" aria-hidden="true">
         <ArrowUpRight className="size-5" />
       </span>
     </TalkLink>

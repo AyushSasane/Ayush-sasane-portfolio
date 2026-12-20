@@ -276,14 +276,15 @@ export default function ProcessMetronome({
       <ol
         style={{
           listStyle: "none", padding: 0, margin: "18px 0 0", display: "grid",
-          gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))`, gap: 8,
+          // Four across normally; fewer, wider columns when the reader's text size is very large.
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 4rem), 1fr))", gap: 8,
         }}
       >
         {steps.map((s, i) => (
           <li
             key={s.title}
             style={{
-              position: "relative", paddingTop: 12,
+              position: "relative", paddingTop: 12, minWidth: 0, overflowWrap: "anywhere",
               borderTop: `3px solid ${i === active ? accent : "var(--color-line)"}`,
               fontWeight: 600, color: i === active ? "var(--color-ink)" : "var(--color-muted)",
               transition: "color .3s, border-color .3s",
