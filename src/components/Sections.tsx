@@ -17,69 +17,120 @@ export function StoreLink({ href, label = "Google Play", className = "" }: { hre
   );
 }
 
-/** Each card shows the work its own way: a dashboard, a pair of phones, or a full-bleed banner. */
-function CardVisual({ p }: { p: Project }) {
-  const [a, b] = p.shots;
+/**
+ * The work, shown big. Every visual sits on the project's tint in the same frame style, so the rows read as a set:
+ * phones for apps, a browser for web software, and the full store banner (uncropped) where no screens are in yet.
+ * To swap a banner for screens, add phone shots to that project in content/projects.ts; the row picks them up.
+ */
+function WorkVisual({ p, featured = false }: { p: Project; featured?: boolean }) {
+  const [a, b, c] = p.shots;
   if (a.kind === "phone") {
+    const phones = [a, b, c].filter(Boolean) as Project["shots"];
     return (
-      <div className="absolute inset-x-0 top-8 flex justify-center gap-3 px-6 md:gap-4">
-        <PhoneFrame shot={a} sizes="(min-width: 1024px) 160px, 38vw" className="w-[42%] max-w-[190px]" />
-        {b && <PhoneFrame shot={b} sizes="(min-width: 1024px) 160px, 38vw" className="mt-10 w-[42%] max-w-[190px]" />}
+      <div className="absolute inset-0 flex items-center justify-center gap-[3%] px-[6%]">
+        {phones.map((s, k) => (
+          <PhoneFrame
+            key={s.src}
+            shot={s}
+            sizes="(min-width: 1024px) 220px, 30vw"
+            className={`w-[30%] max-w-[230px] ${phones.length === 3 && k === 1 ? "-translate-y-[4%]" : "translate-y-[6%]"}`}
+          />
+        ))}
       </div>
     );
   }
   if (a.kind === "browser") {
-    return <BrowserFrame shot={a} sizes="(min-width: 1024px) 34vw, 90vw" className="absolute left-7 top-8 w-[135%] md:left-9 md:top-10" />;
+    return featured && b ? (
+      <div className="absolute inset-0">
+        <BrowserFrame shot={b} sizes="(min-width: 1024px) 50vw, 80vw" className="absolute right-[4%] top-[12%] hidden w-[46%] opacity-90 md:block" />
+        <BrowserFrame shot={a} sizes="(min-width: 1024px) 60vw, 90vw" className="absolute left-[5%] top-[9%] w-[90%] md:w-[62%]" />
+      </div>
+    ) : (
+      <BrowserFrame shot={a} sizes="(min-width: 1024px) 50vw, 90vw" className="absolute left-[7%] top-[10%] w-[110%]" />
+    );
   }
-  return <Pic shot={a} sizes="(min-width: 1024px) 34vw, 90vw" className="absolute inset-0 size-full object-cover" />;
+  return (
+    <div className="absolute inset-0 grid place-items-center p-[7%]">
+      <Pic shot={a} sizes="(min-width: 1024px) 50vw, 90vw" className="h-auto w-full rounded-2xl shadow-soft" />
+    </div>
+  );
 }
 
-function ProjectCard({ p, i }: { p: Project; i: number }) {
-  const caseStudy = `/work/${p.slug}/`;
+function WorkHead({ p, i, featured = false }: { p: Project; i: number; featured?: boolean }) {
   return (
-    <article aria-labelledby={`p-${p.slug}`} className="group">
-      <a href={caseStudy} tabIndex={-1} aria-hidden="true" className="relative block">
-        <div className="relative aspect-[4/3.6] overflow-hidden rounded-[var(--radius-card)]" style={{ backgroundColor: p.tint }}>
-          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-            <CardVisual p={p} />
-          </div>
-        </div>
-        <span className="absolute -bottom-5 -right-3 grid min-w-[4.5rem] place-items-center rounded-2xl bg-ink px-4 py-2.5 font-display text-4xl font-bold text-paper transition-colors group-hover:bg-accent group-hover:text-ink md:-right-5">
-          {num(i)}
-        </span>
-      </a>
-      <h3 id={`p-${p.slug}`} className="mt-6 pr-20 font-display text-2xl font-bold md:text-[1.7rem]">
-        <a href={caseStudy} className="hover:underline hover:underline-offset-4">{p.name}</a>
-      </h3>
-      <p className="mt-1 text-sm font-medium text-muted">
-        {p.category} · {p.platform}
-        {p.installs && <> · {p.installs} installs</>}
+    <div>
+      <p className="text-sm font-medium text-muted">
+        <span className="font-semibold text-ink">{num(i)} /</span> {p.category} · {p.platform}
       </p>
-      <p className="mt-3 max-w-md text-pretty">{p.summary}</p>
+      <h3 id={`p-${p.slug}`} className={`mt-3 font-display font-extrabold leading-[0.95] tracking-[-0.02em] ${featured ? "text-[clamp(2.25rem,4.5vw,4rem)]" : "text-[clamp(2rem,3.4vw,3rem)]"}`}>
+        <a href={`/work/${p.slug}/`} className="hover:underline hover:decoration-2 hover:underline-offset-[6px]">{p.name}</a>
+      </h3>
+      <p className="mt-4 max-w-xl text-pretty text-lg text-ink/80">{p.summary}</p>
+    </div>
+  );
+}
+
+function WorkBody({ p, featured = false }: { p: Project; featured?: boolean }) {
+  const caseStudy = `/work/${p.slug}/`;
+  // Only numbers and facts that are public: the Play install count, or a live address.
+  const stat = p.installs
+    ? { value: p.installs, label: "installs on Google Play" }
+    : p.link && !p.link.store
+      ? { value: "Live", label: p.link.href.replace(/^https?:\/\//, "").replace(/\/$/, "") }
+      : null;
+  return (
+    <div className={featured ? "" : "mt-5"}>
+      <ul className="space-y-2" aria-label="What it does">
+        {p.highlights.map((h) => (
+          <li key={h} className="flex gap-3">
+            <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" />
+            <span>{h}</span>
+          </li>
+        ))}
+      </ul>
+      {stat && (
+        <p className="mt-6 flex items-baseline gap-2">
+          <span className="font-display text-3xl font-extrabold">{stat.value}</span>
+          <span className="text-sm font-medium text-muted">{stat.label}</span>
+        </p>
+      )}
       {p.tech?.length ? (
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
           {p.tech.map((t) => <li key={t} className="rounded-md bg-surface px-2.5 py-1 text-sm font-medium">{t}</li>)}
         </ul>
       ) : null}
-      <div className="mt-5 flex flex-wrap gap-2">
-        <a href={caseStudy} className="group/b inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-ink">
+      <div className="mt-7 flex flex-wrap gap-2">
+        <a href={caseStudy} className="group/b inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-ink">
           Case study<span className="sr-only">: {p.name}</span> <ArrowUpRight className="size-4 transition-transform group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" aria-hidden="true" />
         </a>
         {p.link && (
-          <a href={p.link.href} target="_blank" rel="noopener" className="group/b inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold ring-1 ring-ink/15 transition-colors hover:ring-ink">
+          <a href={p.link.href} target="_blank" rel="noopener" className="group/b inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold ring-1 ring-ink/15 transition-colors hover:ring-ink">
             {p.link.store ? <Play className="size-3 fill-current" aria-hidden="true" /> : null}
             {p.link.store ? "Google Play" : "Live site"}<span className="sr-only">: {p.name}</span>
             <ArrowUpRight className="size-4 transition-transform group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" aria-hidden="true" />
           </a>
         )}
       </div>
-    </article>
-  )
+    </div>
+  );
 }
 
-/** Signature move 3: on wide screens the numbered cards sit on a staircase, like the reference. */
+function VisualPanel({ p, featured = false, className = "" }: { p: Project; featured?: boolean; className?: string }) {
+  return (
+    <a href={`/work/${p.slug}/`} tabIndex={-1} aria-hidden="true" className={`block ${className}`}>
+      <div className="relative overflow-hidden rounded-[var(--radius-card)] transition-transform duration-500 ease-out group-hover:-translate-y-1" style={{ backgroundColor: p.tint }}>
+        <div className={featured ? "aspect-[4/3] md:aspect-[16/8]" : "aspect-[4/3] lg:aspect-[16/12]"} />
+        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.025]">
+          <WorkVisual p={p} featured={featured} />
+        </div>
+      </div>
+    </a>
+  );
+}
+
+/** Featured work: the strongest project across the full width, then one project per row, image and text alternating. */
 export function Work() {
-  const stagger = ["lg:mt-0", "lg:mt-16", "lg:mt-32"];
+  const [lead, ...rest] = projects;
   return (
     <section id="work" aria-labelledby="work-title" className={`${shell} py-20 md:py-28`}>
       <Reveal className="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
@@ -90,14 +141,34 @@ export function Work() {
           <span className="inline-block">5 apps built</span> <span className="text-accent">·</span> <span className="inline-block">3 live on Google Play</span> <span className="text-accent">·</span> <span className="inline-block">1 live web CRM</span>
         </p>
       </Reveal>
-      <ul className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-20">
-        {projects.map((p, i) => (
-          <li key={p.slug} className={`${stagger[i % 3]} ${i % 2 ? "md:mt-16" : ""}`}>
-            <Reveal delay={(i % 3) * 0.08}>
-              <ProjectCard p={p} i={i} />
-            </Reveal>
-          </li>
-        ))}
+      <ul className="space-y-20 md:space-y-28">
+        <li>
+          <Reveal>
+            <article aria-labelledby={`p-${lead.slug}`} className="group">
+              <VisualPanel p={lead} featured />
+              <div className="mt-8 grid grid-cols-1 gap-x-16 gap-y-6 md:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-1">
+                <WorkHead p={lead} i={0} featured />
+                <WorkBody p={lead} featured />
+              </div>
+            </article>
+          </Reveal>
+        </li>
+        {rest.map((p, k) => {
+          const flip = k % 2 === 1;
+          return (
+            <li key={p.slug}>
+              <Reveal>
+                <article aria-labelledby={`p-${p.slug}`} className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">
+                  <VisualPanel p={p} className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`} />
+                  <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
+                    <WorkHead p={p} i={k + 1} />
+                    <WorkBody p={p} />
+                  </div>
+                </article>
+              </Reveal>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
