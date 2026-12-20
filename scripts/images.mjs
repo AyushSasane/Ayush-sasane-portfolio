@@ -37,7 +37,7 @@ const crops = {
 };
 for (const [name, c] of Object.entries(crops)) {
   for (const w of c.widths) {
-    await sharp(portrait).extract(c.box).resize({ width: w }).webp({ quality: 84 }).toFile(path.join(OUT, `${name}-${w}.webp`));
+    await sharp(portrait).extract(c.box).resize({ width: w }).webp({ quality: name === "ayush-portrait" ? 72 : 84 }).toFile(path.join(OUT, `${name}-${w}.webp`));
   }
   if (c.jpg) await sharp(portrait).extract(c.box).resize({ width: c.jpg }).jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(OUT, `${name}-${c.jpg}.jpg`));
 }

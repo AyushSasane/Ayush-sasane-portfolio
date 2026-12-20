@@ -1,4 +1,5 @@
 "use client";
+import { preload } from "react-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
@@ -60,7 +61,7 @@ function Portrait({ reduce }: { reduce: boolean | null }) {
         transition={{ duration: 1.1, ease, delay: 0.2 }}
       >
         <picture>
-          <source type="image/webp" srcSet="/img/ayush-portrait-500.webp 500w, /img/ayush-portrait-800.webp 800w" sizes="(min-width: 1024px) 440px, 88vw" />
+          <source type="image/webp" srcSet={portraitSrcSet} sizes={portraitSizes} />
           <img src="/img/ayush-portrait-800.jpg" alt="Black and white portrait of Ayush Sasane" width={800} height={1000} fetchPriority="high" className="block aspect-[4/5] h-auto w-full object-cover" />
         </picture>
         <figcaption className="absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm md:left-4 md:top-4 md:text-sm">
@@ -71,7 +72,12 @@ function Portrait({ reduce }: { reduce: boolean | null }) {
   );
 }
 
+const portraitSrcSet = "/img/ayush-portrait-500.webp 500w, /img/ayush-portrait-800.webp 800w";
+const portraitSizes = "(min-width: 1024px) 440px, 88vw";
+
 export function Hero() {
+  // The portrait is the largest thing on first paint: ask for it before CSS and JS are parsed.
+  preload("/img/ayush-portrait-800.webp", { as: "image", imageSrcSet: portraitSrcSet, imageSizes: portraitSizes, fetchPriority: "high", type: "image/webp" });
   const reduce = useReducedMotion();
 
   return (
