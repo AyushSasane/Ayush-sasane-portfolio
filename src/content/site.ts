@@ -8,6 +8,9 @@ export const site = {
   city: "Bengaluru",
   country: "India",
   url: "https://ayushsasane-portfolio.netlify.app",
+  // The hero splits the one-liner: a short promise, then what that means.
+  headline: "I build mobile and web apps for businesses.",
+  subline: "The app your customers use, the admin panel your team runs, and the backend behind them.",
   oneLiner:
     "I build mobile and web apps for businesses: the app your customers use, the admin panel your team runs, and the backend behind them.",
   email: "ayushsasane@gmail.com",
@@ -88,6 +91,10 @@ export const reasons = [
 
 export const faqs = [
   {
+    q: "What kind of projects do you take on?",
+    a: "Mobile apps, websites and web apps, business software like CRMs and admin panels, backends and APIs, and AI features. Often all of them for one product.",
+  },
+  {
     q: "How long does an app take?",
     a: "It depends on how complex the app is. Once I understand what you need, we agree on a timeline before work starts.",
   },
@@ -114,5 +121,9 @@ export const faqs = [
   {
     q: "Can you add AI features to my app?",
     a: "Yes. I've built AI chat and voice conversations with speech transcription and spoken replies, as in SPOKI.",
+  },
+  {
+    q: "How do we start?",
+    a: "Message me on WhatsApp, email me, or send the enquiry form with a few lines about your idea. We'll set up a call to talk it through.",
   },
 ] as const;

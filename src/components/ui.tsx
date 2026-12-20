@@ -70,7 +70,7 @@ export function LinkedInIcon(props: React.SVGProps<SVGSVGElement>) {
 export function SectionHead({ id, title, lede }: { id: string; title: string; lede?: string }) {
   return (
     <div className="mb-10 max-w-3xl md:mb-14">
-      <h2 id={id} className="font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-none tracking-[0.01em] text-balance">
+      <h2 id={id} className="font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.02em] text-balance">
         {title}
       </h2>
       {lede && <p className="mt-4 max-w-xl text-lg text-muted text-pretty md:text-xl">{lede}</p>}

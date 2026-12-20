@@ -51,8 +51,8 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="rounded-[var(--radius-card)] bg-paper p-6 text-ink shadow-soft md:p-8" aria-labelledby="enquiry-title">
-      <h3 id="enquiry-title" className="font-display text-2xl font-semibold">Send a project enquiry</h3>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <h3 id="enquiry-title" className="font-display text-2xl font-bold">Send a project enquiry</h3>
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="block text-sm font-medium">
           Name
           <input name="name" required autoComplete="name" className={field} />

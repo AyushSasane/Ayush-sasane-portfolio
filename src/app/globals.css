@@ -10,8 +10,8 @@
   --color-accent-light: #ff8f3f;
   --color-accent-deep: #c2410c;
   --color-accent-soft: #fdd2b5;
-  --font-display: var(--font-bai), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-bai), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cabinet), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
   --radius-card: 1.5rem;
   --shadow-soft: 0 1px 0 rgb(17 17 17 / 0.04), 0 24px 60px -28px rgb(17 17 17 / 0.28);
 }

@@ -1,6 +1,6 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { About, Cta, Faq, Footer, Process, Services, Work } from "@/components/Sections";
+import { About, Cta, Faq, Footer, Process, Services, Tools, Work } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -9,9 +9,10 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Work />
+        <Tools />
         <Services />
-        <Process />
         <About />
+        <Process />
         <Faq />
         <Cta />
       </main>

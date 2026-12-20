@@ -47,7 +47,7 @@ console.log("ok portrait");
 {
   const raw = path.join(SRC, "ayush-cutout-raw.png");
   const trimmed = await sharp(raw).trim({ threshold: 1 }).png().toBuffer({ resolveWithObject: true });
-  for (const w of [560, 900]) {
+  for (const w of [560, 720, 900]) {
     await sharp(trimmed.data).resize({ width: w }).webp({ quality: 80, alphaQuality: 90 }).toFile(path.join(OUT, `ayush-cutout-${w}.webp`));
   }
   console.log("ok cutout", trimmed.info.width, trimmed.info.height);

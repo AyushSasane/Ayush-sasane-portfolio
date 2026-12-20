@@ -6,11 +6,26 @@ import { site } from "@/content/site";
 import { TalkLink } from "./TalkLink";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const cutoutSrcSet = "/img/ayush-cutout-560.webp 560w, /img/ayush-cutout-900.webp 900w";
-const cutoutSizes = "(min-width: 1024px) 560px, 92vw";
+const cutoutSrcSet = "/img/ayush-cutout-560.webp 560w, /img/ayush-cutout-720.webp 720w, /img/ayush-cutout-900.webp 900w";
+const cutoutSizes = "(min-width: 1024px) 560px, 90vw";
 
-// Tag blocks in the reference's mix of orange, ink and grey.
-const tagStyles = ["bg-accent-light text-ink", "bg-accent text-ink", "bg-ink text-paper", "bg-surface text-ink"];
+/** The dark card from the first version: your face, your full name, one tap to talk. */
+function TalkCard() {
+  return (
+    <TalkLink className="group w-full max-w-md items-center gap-4 rounded-3xl bg-ink p-3 pr-4 text-paper shadow-soft transition-transform hover:-translate-y-1">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/img/ayush-face-192.webp" alt="" width={192} height={192} className="size-16 shrink-0 rounded-2xl object-cover" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm text-paper/70">Let&rsquo;s talk about your app</span>
+        <span className="block font-display text-xl font-bold leading-tight">{site.name}</span>
+        <span className="block text-sm text-paper/70">{site.role}</span>
+      </span>
+      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-ink transition-transform duration-300 group-hover:rotate-45" aria-hidden="true">
+        <ArrowUpRight className="size-5" />
+      </span>
+    </TalkLink>
+  );
+}
 
 /** Signature move 1: the headline lines rise in, one after another. */
 function Line({ children, delay, reduce }: { children: React.ReactNode; delay: number; reduce: boolean | null }) {
@@ -53,6 +68,9 @@ function Portrait({ reduce }: { reduce: boolean | null }) {
           className="absolute bottom-0 left-1/2 w-[112%] max-w-none -translate-x-1/2"
         />
       </motion.div>
+      <p className="absolute bottom-[6%] -left-4 hidden rounded-full bg-paper px-4 py-2 text-sm font-semibold shadow-soft ring-1 ring-ink/5 lg:block">
+        {site.role} · {site.city}
+      </p>
     </div>
   );
 }
@@ -63,50 +81,41 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-16 md:pt-20">
-      <div className="relative mx-auto grid max-w-[1440px] gap-12 px-5 pb-16 md:px-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-8 lg:pb-12">
+      <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-5 pb-16 md:px-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-8 lg:pb-12">
         <div className="relative pt-10 lg:order-2 lg:pt-0">
           <Portrait reduce={reduce} />
         </div>
 
         <div className="relative lg:order-1">
-          <h1 id="hero-title" className="font-display text-[clamp(3.25rem,13vw,4.75rem)] font-light leading-[1.02] tracking-[0.01em] lg:text-[clamp(4rem,6.4vw,6.5rem)]">
-            <span className="sr-only">My name is {site.name}, a {site.role.toLowerCase()} in {site.city}</span>
-            <Line delay={0.05} reduce={reduce}>My name</Line>
-            <Line delay={0.18} reduce={reduce}>
-              is <span className="font-semibold">{site.firstName}</span>
-            </Line>
-          </h1>
-
-          <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-muted md:text-xl">{site.oneLiner}</p>
-
-          {/* Three paths: hire, look at the work, or read the CV. */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <TalkLink className="group items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-ink hover:text-paper">
-              Hire me <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </TalkLink>
-            <a href="#work" className="group inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3.5 font-semibold transition-colors hover:border-ink">
-              Explore my work <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-            </a>
-            <a href={site.cvUrl} target="_blank" rel="noopener" className="px-2 py-3.5 font-medium underline underline-offset-4 hover:text-accent-deep">
-              View CV
-            </a>
-          </div>
-
-          <ul className="mt-10 grid w-fit grid-cols-[auto_auto] gap-2.5 lg:mt-14" aria-label="Technologies I build with">
-            {site.stack.map((t, i) => (
-              <li key={t} className={`w-fit rounded-md px-4 py-2 font-display text-xl tracking-[0.02em] md:text-2xl ${tagStyles[i % tagStyles.length]}`}>
-                {t}
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-muted">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-medium">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22c55e] opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-[#16a34a]" />
             </span>
             Available for new projects · {site.city}, {site.country}
           </p>
+
+          <h1 id="hero-title" className="mt-6 max-w-[13ch] font-display text-[clamp(2.75rem,11vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.025em] text-balance lg:text-[clamp(3.25rem,5.2vw,5.25rem)]">
+            <Line delay={0.05} reduce={reduce}>{site.headline}</Line>
+            <span className="sr-only">{site.headline}</span>
+          </h1>
+
+          <p className="mt-6 max-w-[30ch] font-display text-[clamp(1.35rem,2.2vw,1.85rem)] font-bold leading-[1.15] text-balance text-ink/75">
+            {site.subline}
+          </p>
+
+          <div className="mt-8">
+            <TalkCard />
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-semibold">
+            <a href="#work" className="group inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
+              Explore my work <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+            </a>
+            <a href={site.cvUrl} target="_blank" rel="noopener" className="group inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
+              View CV <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

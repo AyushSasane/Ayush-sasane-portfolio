@@ -8,6 +8,7 @@ import { TalkLink } from "./TalkLink";
 
 const links = [
   { href: "/#work", label: "Work" },
+  { href: "/#tools", label: "Tools" },
   { href: "/#services", label: "Services" },
   { href: "/#about", label: "About" },
   { href: "/#faq", label: "FAQ" },
@@ -53,7 +54,7 @@ export function Nav() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "border-b border-line bg-paper/85 backdrop-blur-md" : "bg-transparent"}`}>
-      <nav aria-label="Main" className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 md:h-20 md:px-10">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 sm:grid sm:grid-cols-[1fr_auto_1fr] px-4 min-[360px]:px-5 sm:gap-4 md:h-20 md:px-10">
         <ul className="hidden items-center gap-8 text-[15px] font-medium lg:flex">
           {links.map((l) => {
             const on = active === l.href.split("#")[1];
@@ -79,7 +80,7 @@ export function Nav() {
           </button>
         </div>
 
-        <Link href="/" className="justify-self-center font-display text-2xl font-semibold tracking-tight">
+        <Link href="/" className="justify-self-center font-display text-2xl font-extrabold tracking-tight">
           Ayush<span className="text-accent">.</span>
         </Link>
 
@@ -94,8 +95,8 @@ export function Nav() {
               );
             })}
           </div>
-          <TalkLink className="group items-center gap-1.5 whitespace-nowrap rounded-full bg-paper px-4 py-2.5 text-[15px] font-semibold text-ink ring-1 ring-ink/10 transition-colors hover:bg-ink hover:text-paper md:px-5">
-            <span className="max-[359px]:sr-only">Contact me</span> <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          <TalkLink className="group items-center gap-1.5 whitespace-nowrap rounded-full max-[359px]:!hidden bg-paper px-4 py-2.5 text-[15px] font-semibold text-ink ring-1 ring-ink/10 transition-colors hover:bg-ink hover:text-paper md:px-5">
+            Contact me <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
           </TalkLink>
         </div>
       </nav>
@@ -105,13 +106,16 @@ export function Nav() {
           <ul className="flex flex-col">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-display text-4xl font-semibold">
+                <a href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-display text-4xl font-bold">
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex gap-3">
+          <TalkLink className="mt-8 items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 text-lg font-semibold text-ink">
+            Contact me <ArrowUpRight className="size-5" aria-hidden="true" />
+          </TalkLink>
+          <div className="mt-6 flex gap-3">
             {site.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener" className="rounded-full border border-line px-4 py-2.5 font-medium">
                 {s.label}

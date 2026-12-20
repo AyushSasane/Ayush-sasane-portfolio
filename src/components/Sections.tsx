@@ -35,29 +35,46 @@ function CardVisual({ p }: { p: Project }) {
 }
 
 function ProjectCard({ p, i }: { p: Project; i: number }) {
+  const caseStudy = `/work/${p.slug}/`;
   return (
-    <a href={`/work/${p.slug}/`} className="group block">
-      <div className="relative">
+    <article aria-labelledby={`p-${p.slug}`} className="group">
+      <a href={caseStudy} tabIndex={-1} aria-hidden="true" className="relative block">
         <div className="relative aspect-[4/3.6] overflow-hidden rounded-[var(--radius-card)]" style={{ backgroundColor: p.tint }}>
           <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
             <CardVisual p={p} />
           </div>
         </div>
-        <span className="absolute -bottom-5 -right-3 grid min-w-[4.5rem] place-items-center rounded-2xl bg-ink px-4 py-2.5 font-display text-4xl font-medium text-paper transition-colors group-hover:bg-accent group-hover:text-ink md:-right-5" aria-hidden="true">
+        <span className="absolute -bottom-5 -right-3 grid min-w-[4.5rem] place-items-center rounded-2xl bg-ink px-4 py-2.5 font-display text-4xl font-bold text-paper transition-colors group-hover:bg-accent group-hover:text-ink md:-right-5">
           {num(i)}
         </span>
-      </div>
-      <h3 className="mt-6 pr-20 font-display text-2xl font-semibold md:text-[1.7rem]">{p.name}</h3>
+      </a>
+      <h3 id={`p-${p.slug}`} className="mt-6 pr-20 font-display text-2xl font-bold md:text-[1.7rem]">
+        <a href={caseStudy} className="hover:underline hover:underline-offset-4">{p.name}</a>
+      </h3>
       <p className="mt-1 text-sm font-medium text-muted">
         {p.category} · {p.platform}
         {p.installs && <> · {p.installs} installs</>}
       </p>
-      <p className="mt-3 max-w-md text-pretty">{p.forWhom}</p>
-      <span className="mt-4 inline-flex items-center gap-1.5 font-semibold underline-offset-4 group-hover:underline">
-        Read the case study <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-      </span>
-    </a>
-  );
+      <p className="mt-3 max-w-md text-pretty">{p.summary}</p>
+      {p.tech?.length ? (
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+          {p.tech.map((t) => <li key={t} className="rounded-md bg-surface px-2.5 py-1 text-sm font-medium">{t}</li>)}
+        </ul>
+      ) : null}
+      <div className="mt-5 flex flex-wrap gap-2">
+        <a href={caseStudy} className="group/b inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-ink">
+          Case study<span className="sr-only">: {p.name}</span> <ArrowUpRight className="size-4 transition-transform group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" aria-hidden="true" />
+        </a>
+        {p.link && (
+          <a href={p.link.href} target="_blank" rel="noopener" className="group/b inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold ring-1 ring-ink/15 transition-colors hover:ring-ink">
+            {p.link.store ? <Play className="size-3 fill-current" aria-hidden="true" /> : null}
+            {p.link.store ? "Google Play" : "Live site"}<span className="sr-only">: {p.name}</span>
+            <ArrowUpRight className="size-4 transition-transform group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </article>
+  )
 }
 
 /** Signature move 3: on wide screens the numbered cards sit on a staircase, like the reference. */
@@ -66,18 +83,51 @@ export function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className={`${shell} py-20 md:py-28`}>
       <Reveal className="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
-        <h2 id="work-title" className="font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-none tracking-[0.01em]">
+        <h2 id="work-title" className="font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.02em]">
           Latest projects
         </h2>
         <p className="font-medium text-muted md:text-right">
-          5 apps built <span className="text-accent">·</span> 3 live on Google Play <span className="text-accent">·</span> 1 live web CRM
+          <span className="inline-block">5 apps built</span> <span className="text-accent">·</span> <span className="inline-block">3 live on Google Play</span> <span className="text-accent">·</span> <span className="inline-block">1 live web CRM</span>
         </p>
       </Reveal>
-      <ul className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-20">
+      <ul className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-20">
         {projects.map((p, i) => (
           <li key={p.slug} className={`${stagger[i % 3]} ${i % 2 ? "md:mt-16" : ""}`}>
             <Reveal delay={(i % 3) * 0.08}>
               <ProjectCard p={p} i={i} />
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The stack as the reference's colour blocks, grouped by what it's for. Add tools in site.stackGroups. */
+export function Tools() {
+  const blocks = ["bg-accent text-ink", "bg-ink text-paper", "bg-accent-light text-ink", "bg-surface text-ink"];
+  const use: Record<string, string> = {
+    Mobile: "One codebase for Android and iOS apps.",
+    Web: "Websites, customer portals and admin dashboards.",
+    Backend: "APIs, databases, accounts and notifications.",
+  };
+  let k = 0;
+  return (
+    <section id="tools" aria-labelledby="tools-title" className={`${shell} pb-20 md:pb-28`}>
+      <Reveal>
+        <SectionHead id="tools-title" title="The tools behind my work" />
+      </Reveal>
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {site.stackGroups.map((g, gi) => (
+          <li key={g.group}>
+            <Reveal delay={gi * 0.08} className="flex h-full flex-col rounded-[var(--radius-card)] border border-line p-6 md:p-8">
+              <h3 className="font-display text-2xl font-bold">{g.group}</h3>
+              <p className="mt-1 text-muted">{use[g.group]}</p>
+              <ul className="mt-8 flex flex-wrap gap-2.5" aria-label={`${g.group} tools`}>
+                {g.items.map((t) => (
+                  <li key={t} className={`rounded-lg px-4 py-2 font-display text-2xl font-bold md:text-3xl ${blocks[k++ % blocks.length]}`}>{t}</li>
+                ))}
+              </ul>
             </Reveal>
           </li>
         ))}
@@ -95,9 +145,9 @@ export function Services() {
         </Reveal>
         <ul className="border-t border-ink/10">
           {services.map((s, i) => (
-            <li key={s.title} className="grid gap-3 border-b border-ink/10 py-8 md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.1fr)] md:gap-8 md:py-10">
-              <span className="font-display text-lg font-medium text-accent-deep" aria-hidden="true">{num(i)}</span>
-              <h3 className="font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-semibold leading-tight">{s.title}</h3>
+            <li key={s.title} className="grid grid-cols-1 gap-3 border-b border-ink/10 py-8 md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.1fr)] md:gap-8 md:py-10">
+              <span className="font-display text-lg font-bold text-accent-deep" aria-hidden="true">{num(i)}</span>
+              <h3 className="font-display text-[clamp(1.6rem,2.8vw,2.4rem)] font-bold leading-tight">{s.title}</h3>
               <div>
                 <p className="text-lg text-pretty">{s.text}</p>
                 <p className="mt-4 flex flex-wrap items-center gap-2 text-sm">
@@ -126,12 +176,12 @@ export function Process() {
       <Reveal>
         <SectionHead id="process-title" title="How we'll work together" lede="Four steps, and you know what you get at each one." />
       </Reveal>
-      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {process.map((s, i) => (
           <li key={s.title}>
             <Reveal delay={i * 0.08} className="flex h-full flex-col rounded-[var(--radius-card)] bg-surface p-6 md:p-7">
-              <span className="w-fit rounded-xl bg-ink px-3 py-1.5 font-display text-2xl font-medium text-paper" aria-hidden="true">{num(i)}</span>
-              <h3 className="mt-6 font-display text-2xl font-semibold">{s.title}</h3>
+              <span className="w-fit rounded-xl bg-ink px-3 py-1.5 font-display text-2xl font-bold text-paper" aria-hidden="true">{num(i)}</span>
+              <h3 className="mt-6 font-display text-2xl font-bold">{s.title}</h3>
               <p className="mt-2 text-muted">{s.text}</p>
               <p className="mt-auto border-t border-ink/10 pt-4 text-sm">
                 <span className="font-semibold">You get:</span> {s.get}
@@ -145,9 +195,8 @@ export function Process() {
 }
 
 export function About() {
-  const tagStyles = ["bg-accent text-ink", "bg-ink text-paper", "bg-accent-light text-ink", "bg-surface text-ink"];
   return (
-    <section id="about" aria-labelledby="about-title" className={`${shell} grid gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 [&>*]:min-w-0`}>
+    <section id="about" aria-labelledby="about-title" className={`${shell} grid grid-cols-1 gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 [&>*]:min-w-0`}>
       <Reveal className="relative mx-auto w-full max-w-[460px] lg:sticky lg:top-28 lg:self-start">
         <div className="absolute inset-0 -translate-x-[5%] translate-y-[5%] rounded-[var(--radius-card)] bg-accent" aria-hidden="true" />
         <picture>
@@ -157,21 +206,25 @@ export function About() {
       </Reveal>
       <div>
         <Reveal>
-          <h2 id="about-title" className="font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-none tracking-[0.01em]">
-            About me
+          <h2 id="about-title" className="font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.02em]">
+            Hi, I&rsquo;m {site.name}
           </h2>
           {site.bio.map((p) => (
             <p key={p} className="mt-5 max-w-xl text-lg text-pretty md:text-xl">{p}</p>
           ))}
-          <p className="mt-5 text-muted">
-            Based in {site.city}, {site.country}.{" "}
-            <a href={site.cvUrl} target="_blank" rel="noopener" className="font-medium text-ink underline underline-offset-4 hover:text-accent-deep">View my CV</a>
-          </p>
+          <ul className="mt-8 flex flex-wrap gap-2" aria-label="About me in short">
+            {[`Based in ${site.city}, ${site.country}`, "Freelance developer", "Mobile and web apps", "Customer app, admin panel and backend"].map((t) => (
+              <li key={t} className="rounded-full bg-surface px-4 py-2 font-medium">{t}</li>
+            ))}
+          </ul>
+          <a href={site.cvUrl} target="_blank" rel="noopener" className="group mt-6 inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 hover:text-accent-deep">
+            Download my CV <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </Reveal>
 
         <Reveal>
-          <h3 className="mt-14 font-display text-2xl font-semibold">Why work with me</h3>
-          <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <h3 className="mt-14 font-display text-2xl font-bold">Why work with me</h3>
+          <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
             {reasons.map((r) => (
               <li key={r.title} className="border-t-2 border-accent pt-4">
                 <p className="font-semibold">{r.title}</p>
@@ -181,21 +234,6 @@ export function About() {
           </ul>
         </Reveal>
 
-        <Reveal>
-          <h3 className="mt-14 font-display text-2xl font-semibold">The tools behind my work</h3>
-          <dl className="mt-6 grid gap-5 sm:grid-cols-3">
-            {site.stackGroups.map((g, gi) => (
-              <div key={g.group}>
-                <dt className="text-sm font-medium text-muted">{g.group}</dt>
-                <dd className="mt-2 flex flex-wrap gap-2">
-                  {g.items.map((t) => (
-                    <span key={t} className={`rounded-md px-3 py-1.5 font-display text-lg ${tagStyles[gi % tagStyles.length]}`}>{t}</span>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
       </div>
     </section>
   );
@@ -203,14 +241,14 @@ export function About() {
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className={`${shell} grid gap-10 py-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:py-28 [&>*]:min-w-0`}>
+    <section id="faq" aria-labelledby="faq-title" className={`${shell} grid grid-cols-1 gap-10 py-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:py-28 [&>*]:min-w-0`}>
       <Reveal>
         <SectionHead id="faq-title" title="Questions clients ask" />
       </Reveal>
       <div className="border-t border-line">
         {faqs.map((f) => (
           <details key={f.q} className="group border-b border-line">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl font-semibold md:text-2xl [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl font-bold md:text-2xl [&::-webkit-details-marker]:hidden">
               <span className="min-w-0">{f.q}</span>
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface transition-[transform,background-color] group-open:rotate-45 group-open:bg-accent" aria-hidden="true">
                 <Plus className="size-4" />
@@ -227,9 +265,9 @@ export function Faq() {
 export function Cta() {
   return (
     <section id="contact" aria-labelledby="contact-title" className={`${shell} pb-20 md:pb-28`}>
-      <Reveal className="relative grid gap-10 overflow-hidden rounded-[2rem] bg-accent px-6 py-12 text-ink md:px-12 md:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
+      <Reveal className="relative grid grid-cols-1 gap-10 [&>*]:min-w-0 overflow-hidden rounded-[2rem] bg-accent px-6 py-12 text-ink md:px-12 md:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
         <div className="relative">
-          <h2 id="contact-title" className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[0.005em] text-balance">
+          <h2 id="contact-title" className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-balance">
             Have an app idea? Let&rsquo;s build it.
           </h2>
           <p className="mt-5 max-w-md text-lg font-medium">Tell me what your app should do and who will use it. Use the form, or message me directly.</p>
@@ -238,9 +276,15 @@ export function Cta() {
               <MessageCircle className="size-5" aria-hidden="true" /> WhatsApp
             </a>
             <a href={emailHref} className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3.5 font-semibold transition-colors hover:bg-ink hover:text-paper">
-              <Mail className="size-5" aria-hidden="true" /> {site.email}
+              <Mail className="size-5 shrink-0" aria-hidden="true" /> <span className="min-w-0 break-all">{site.email}</span>
             </a>
           </div>
+          <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+            <span>{site.city}, {site.country}</span>
+            {site.socials.map((x) => (
+              <a key={x.label} href={x.href} target="_blank" rel="noopener" className="underline underline-offset-4 hover:no-underline">{x.label}</a>
+            ))}
+          </p>
         </div>
         <ContactForm />
       </Reveal>
@@ -253,9 +297,9 @@ export function Footer() {
   const icons = { GitHub: GitHubIcon, LinkedIn: LinkedInIcon } as const;
   return (
     <footer className="overflow-hidden border-t border-line">
-      <div className={`${shell} grid gap-8 py-12 md:grid-cols-3 md:items-start`}>
+      <div className={`${shell} grid grid-cols-1 gap-8 py-12 md:grid-cols-3 md:items-start`}>
         <div>
-          <p className="font-display text-2xl font-semibold">Ayush<span className="text-accent">.</span></p>
+          <p className="font-display text-2xl font-bold">Ayush<span className="text-accent">.</span></p>
           <p className="mt-2 inline-flex items-center gap-2 text-sm text-muted">
             <span className="size-2 rounded-full bg-[#16a34a]" aria-hidden="true" /> Available for new projects
           </p>
@@ -282,7 +326,7 @@ export function Footer() {
         </div>
       </div>
       <div className={shell}>
-        <p className="select-none font-display text-[min(26vw,25rem)] font-semibold uppercase leading-[0.74] tracking-[-0.02em] text-ink" aria-hidden="true">
+        <p className="select-none font-display text-[min(27vw,26rem)] font-extrabold uppercase leading-[0.72] tracking-[-0.05em] text-ink" aria-hidden="true">
           {site.firstName}
         </p>
       </div>
