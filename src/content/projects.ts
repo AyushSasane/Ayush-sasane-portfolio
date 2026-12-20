@@ -11,7 +11,8 @@ export type Project = {
   features: { title: string; text: string }[];
   tint: string; // muted brand tint for the card background
   pastel?: string; // soft brand pastel behind the homepage phone deck details
-  deckScreen?: Shot; // phone-shaped screen for the homepage deck, when the project has no phone shots
+  homeShots?: Shot[]; // web projects: browser screens for the homepage feature row (front first)
+  homePhone?: Shot; // web projects with an app: a phone screen laid over the browser on the homepage
   tech?: string[]; // technologies used; shown on the case study once added
   installs?: string; // public Google Play install count, shown only where it helps
   link?: { label: string; href: string; store?: boolean };
@@ -39,7 +40,10 @@ export const projects: Project[] = [
     ],
     tint: "#F4EEDB",
     pastel: "#FBEFC8", // Mindspark gold
-    deckScreen: { src: "/img/crm-phone", alt: "CRM lead status chart, application and conversion totals, and recent activity", kind: "phone", w: 767, h: 1660 },
+    homeShots: [
+      { src: "/img/crm-web-dashboard", alt: "CRM dashboard with schools, collections, students, applications and lead trends", kind: "browser", w: 2000, h: 1093 },
+      { src: "/img/crm-web-applications", alt: "CRM onboarding checklist for a school application, from MOU to student logins", kind: "browser", w: 2000, h: 1093 },
+    ],
     link: { label: "Visit the live CRM", href: "https://crm.mindsparkedutech.com/" },
     shots: [
       browser("crm-gallery-dashboard", "CRM dashboard with school, revenue, student and lead reports", "Dashboard"),
