@@ -49,7 +49,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               )}
             </div>
           </div>
-          <dl className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] bg-line sm:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
             {[
               { k: "Category", v: p.category },
               { k: "Platform", v: p.platform },

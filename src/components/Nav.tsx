@@ -80,7 +80,7 @@ export function Nav() {
           </button>
         </div>
 
-        <Link href="/" className="justify-self-center font-display text-2xl font-extrabold tracking-tight">
+        <Link href="/" id="site-logo" className="justify-self-center font-display text-2xl font-extrabold tracking-tight">
           Ayush<span className="text-accent">.</span>
         </Link>
 

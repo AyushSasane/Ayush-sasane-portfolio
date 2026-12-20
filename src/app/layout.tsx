@@ -24,6 +24,9 @@ const switzer = localFont({
   ],
 });
 
+// Runs before first paint: decides whether the home-page intro plays, so the page never flashes.
+const introScript = `(function(){var d=document.documentElement;try{if(location.pathname!=="/"||sessionStorage.getItem("intro-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro-skip")}catch(e){d.classList.add("intro-skip")}})()`;
+
 const title = `${site.name} · Freelance app developer in ${site.city}`;
 const description = `${site.oneLiner} Based in ${site.city}, ${site.country}.`;
 
@@ -72,7 +75,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${cabinet.variable} ${switzer.variable}`}>
+    <html lang="en-IN" className={`${cabinet.variable} ${switzer.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        {/* Without scripts: no intro, and every animated element shows in its final place. */}
+        <noscript>
+          <style>{`.intro{display:none}#site-logo{visibility:visible!important}[style*="opacity:0.001"],[style*="translateY(105%)"],[style*="scale(0.94)"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body className="antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
           Skip to content

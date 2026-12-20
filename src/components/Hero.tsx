@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import { TalkLink } from "./TalkLink";
+import { useIntroDone } from "./intro-state";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const cutoutSrcSet = "/img/ayush-cutout-560.webp 560w, /img/ayush-cutout-720.webp 720w, /img/ayush-cutout-900.webp 900w";
@@ -28,10 +29,10 @@ function TalkCard() {
 }
 
 /** Signature move 1: the headline lines rise in, one after another. */
-function Line({ children, delay, reduce }: { children: React.ReactNode; delay: number; reduce: boolean | null }) {
+function Line({ children, delay, reduce, go }: { children: React.ReactNode; delay: number; reduce: boolean | null; go: boolean }) {
   return (
     <span className="block overflow-hidden pb-[0.08em]" aria-hidden="true">
-      <motion.span className="block" initial={reduce ? false : { y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.9, ease, delay }}>
+      <motion.span className="block" initial={reduce ? false : { y: "105%" }} animate={go || reduce ? { y: 0 } : undefined} transition={{ duration: 0.9, ease, delay }}>
         {children}
       </motion.span>
     </span>
@@ -39,7 +40,7 @@ function Line({ children, delay, reduce }: { children: React.ReactNode; delay: n
 }
 
 /** Signature move 2: the orange band slides in along its diagonal and the portrait rises out of its round end. */
-function Portrait({ reduce }: { reduce: boolean | null }) {
+function Portrait({ reduce, go }: { reduce: boolean | null; go: boolean }) {
   return (
     <div className="relative mx-auto aspect-square w-[var(--d)] [--d:min(82vw,400px)] lg:[--d:min(36vw,calc(100svh-15rem),540px)]">
       <motion.div
@@ -47,14 +48,14 @@ function Portrait({ reduce }: { reduce: boolean | null }) {
         className="absolute bottom-0 left-0 h-[calc(var(--d)*5)] w-full rounded-full bg-accent"
         style={{ transformOrigin: "50% calc(100% - var(--d) / 2)", rotate: 45 }}
         initial={reduce ? false : { y: "30%" }}
-        animate={{ y: 0 }}
-        transition={{ duration: 1.1, ease, delay: 0.1 }}
+        animate={go || reduce ? { y: 0 } : undefined}
+        transition={{ duration: 1.1, ease }}
       />
       <motion.div
         className="portrait-mask absolute inset-x-0 bottom-0 h-[130%]"
         initial={reduce ? false : { scale: 0.94, y: 20 }}
-        animate={{ scale: 1, y: 0 }}
-        transition={{ duration: 1.1, ease, delay: 0.25 }}
+        animate={go || reduce ? { scale: 1, y: 0 } : undefined}
+        transition={{ duration: 1.1, ease, delay: 0.1 }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -78,15 +79,22 @@ function Portrait({ reduce }: { reduce: boolean | null }) {
 export function Hero() {
   preload("/img/ayush-cutout-900.webp", { as: "image", imageSrcSet: cutoutSrcSet, imageSizes: cutoutSizes, fetchPriority: "high", type: "image/webp" });
   const reduce = useReducedMotion();
+  // Hero motion waits for the intro: "Ayush." lands in the navbar, then the page rises in.
+  const go = useIntroDone();
 
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-16 md:pt-20">
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-5 pb-16 md:px-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-8 lg:pb-12">
         <div className="relative pt-10 lg:order-2 lg:pt-0">
-          <Portrait reduce={reduce} />
+          <Portrait reduce={reduce} go={go} />
         </div>
 
-        <div className="relative lg:order-1">
+        <motion.div
+          className="relative lg:order-1"
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={go || reduce ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.8, ease, delay: 0.1 }}
+        >
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-medium">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22c55e] opacity-60 motion-reduce:hidden" />
@@ -96,7 +104,7 @@ export function Hero() {
           </p>
 
           <h1 id="hero-title" className="mt-6 max-w-[13ch] font-display text-[clamp(2.75rem,11vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.025em] text-balance lg:text-[clamp(3.25rem,5.2vw,5.25rem)]">
-            <Line delay={0.05} reduce={reduce}>{site.headline}</Line>
+            <Line delay={0.15} reduce={reduce} go={go}>{site.headline}</Line>
             <span className="sr-only">{site.headline}</span>
           </h1>
 
@@ -116,7 +124,7 @@ export function Hero() {
               View CV <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
