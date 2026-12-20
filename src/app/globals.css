@@ -41,12 +41,9 @@ body {
 }
 
 /* Hero portrait: the top half is open so the head rises freely, the bottom half is cut by the circle. */
-/* Head free above the circle's widest line, shoulders cut by the circle below it.
-   The element is 1.4 × the circle: the top 0.9 is open, the bottom 1.0 is the circle. The photo is sized
-   (140% wide) so the shoulders reach the circle's sides right at that line: no orange gap beside the arms. */
 .portrait-mask {
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% 64.29% no-repeat, radial-gradient(circle closest-side, #000 99.4%, transparent 100%) bottom / 100% 71.43% no-repeat;
-  mask: linear-gradient(#000 0 0) top / 100% 64.29% no-repeat, radial-gradient(circle closest-side, #000 99.4%, transparent 100%) bottom / 100% 71.43% no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 61.6% no-repeat, radial-gradient(circle closest-side, #000 99.4%, transparent 100%) bottom / 100% 76.92% no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% 61.6% no-repeat, radial-gradient(circle closest-side, #000 99.4%, transparent 100%) bottom / 100% 76.92% no-repeat;
 }
 
 /* FAQ answers open and close smoothly where the browser supports it. */
