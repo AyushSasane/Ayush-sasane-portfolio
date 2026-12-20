@@ -4,6 +4,7 @@ import { getProject, projects, type Project } from "@/content/projects";
 import { BrowserFrame, GitHubIcon, LinkedInIcon, Pic, PhoneFrame, SectionHead } from "./ui";
 import { Reveal } from "./Reveal";
 import { ContactForm } from "./ContactForm";
+import ProcessMetronome from "./ProcessMetronome";
 
 const shell = "mx-auto max-w-[1440px] px-5 md:px-10";
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -247,20 +248,9 @@ export function Process() {
       <Reveal>
         <SectionHead id="process-title" title="How we'll work together" lede="Four steps, and you know what you get at each one." />
       </Reveal>
-      <ol className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {process.map((s, i) => (
-          <li key={s.title}>
-            <Reveal delay={i * 0.08} className="flex h-full flex-col rounded-[var(--radius-card)] bg-surface p-6 md:p-7">
-              <span className="w-fit rounded-xl bg-ink px-3 py-1.5 font-display text-2xl font-bold text-paper" aria-hidden="true">{num(i)}</span>
-              <h3 className="mt-6 font-display text-2xl font-bold">{s.title}</h3>
-              <p className="mt-2 text-muted">{s.text}</p>
-              <p className="mt-auto border-t border-ink/10 pt-4 text-sm">
-                <span className="font-semibold">You get:</span> {s.get}
-              </p>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
+      <Reveal>
+        <ProcessMetronome steps={process} />
+      </Reveal>
     </section>
   );
 }
