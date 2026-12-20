@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "portfolio-static", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4180", "--bind", "127.0.0.1", "--directory", "out"], "port": 4180 },
+    { "name": "portfolio-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+  ]
+}
