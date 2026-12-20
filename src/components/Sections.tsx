@@ -22,7 +22,7 @@ export function Proof() {
     <section aria-label="Proof" className="border-y border-line bg-surface">
       <div className={`${shell} flex flex-col gap-5 py-7 lg:flex-row lg:items-center lg:justify-between`}>
         <p className="font-display text-xl font-bold md:text-2xl">
-          5 apps built <span className="text-accent-deep">·</span> 3 live on Google Play <span className="text-accent-deep">·</span> 1 live web CRM
+          <span className="sm:whitespace-nowrap">5 apps built</span> <span className="text-accent-deep">·</span> <span className="sm:whitespace-nowrap">3 live on Google Play</span> <span className="text-accent-deep">·</span> <span className="sm:whitespace-nowrap">1 live web CRM</span>
         </p>
         <ul className="flex flex-wrap gap-2" aria-label="Apps on Google Play">
           {store.map((p) => (
@@ -167,12 +167,12 @@ export function Process() {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className={`${shell} grid items-center gap-10 py-20 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-16 md:py-28`}>
-      <Reveal className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-[var(--radius-card)] bg-accent-soft">
-        <div className="absolute inset-x-[10%] bottom-[-18%] aspect-square rounded-full bg-accent" aria-hidden="true" />
+    <section id="about" aria-labelledby="about-title" className={`${shell} grid items-center gap-10 py-20 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-16 md:py-28 [&>*]:min-w-0`}>
+      <Reveal className="relative mx-auto w-full max-w-[460px]">
+        <div className="absolute inset-0 translate-x-[5%] translate-y-[5%] rounded-[var(--radius-card)] bg-accent" aria-hidden="true" />
         <picture>
-          <source type="image/webp" srcSet="/img/ayush-cutout-640.webp 640w, /img/ayush-cutout-1100.webp 1100w" sizes="(min-width: 768px) 460px, 90vw" />
-          <img src="/img/ayush-cutout-1100.png" alt="Portrait of Ayush Sasane" width={1100} height={1096} loading="lazy" className="relative block h-auto w-full pt-6" />
+          <source type="image/webp" srcSet="/img/ayush-square-700.webp 700w, /img/ayush-square-1100.webp 1100w" sizes="(min-width: 768px) 460px, 90vw" />
+          <img src="/img/ayush-square-1100.webp" alt="Ayush Sasane" width={1100} height={1100} loading="lazy" className="relative block aspect-square h-auto w-full rounded-[var(--radius-card)] object-cover shadow-soft" />
         </picture>
       </Reveal>
       <Reveal>
@@ -198,7 +198,7 @@ export function About() {
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className={`${shell} grid gap-10 py-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:py-28`}>
+    <section id="faq" aria-labelledby="faq-title" className={`${shell} grid gap-10 py-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:py-28 [&>*]:min-w-0`}>
       <Reveal>
         <SectionHead id="faq-title" title="Questions clients ask" />
       </Reveal>
@@ -206,7 +206,7 @@ export function Faq() {
         {faqs.map((f) => (
           <details key={f.q} className="group border-b border-line">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl font-bold md:text-2xl [&::-webkit-details-marker]:hidden">
-              {f.q}
+              <span className="min-w-0">{f.q}</span>
               <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line transition-transform group-open:rotate-45" aria-hidden="true">
                 <Plus className="size-4" />
               </span>
@@ -266,7 +266,7 @@ export function Footer() {
         </div>
       </div>
       <div className={shell}>
-        <p className="select-none font-display text-[clamp(5rem,27vw,26rem)] font-extrabold uppercase leading-[0.72] tracking-[-0.05em] text-ink" aria-hidden="true">
+        <p className="select-none font-display text-[min(27vw,26rem)] font-extrabold uppercase leading-[0.72] tracking-[-0.05em] text-ink" aria-hidden="true">
           {site.firstName}
         </p>
       </div>

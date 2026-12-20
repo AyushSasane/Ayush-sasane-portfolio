@@ -25,19 +25,20 @@ for (const file of await readdir(SRC)) {
   console.log("ok", base);
 }
 
-// Portrait cut-out: remove the green spill left by the garden background.
-const cut = path.join(SRC, "ayush-cutout.png");
-const { data, info } = await sharp(cut).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-for (let i = 0; i < data.length; i += 4) {
-  const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
-  if (a === 0) continue;
-  const limit = Math.max(r, b);
-  if (g > limit) data[i + 1] = limit; // classic green despill
-  if (a < 140) data[i + 3] = 0; // drop the faint halo
+// Portrait: black-and-white studio photo, used uncut in an editorial frame.
+const portrait = path.join(SRC, "ayush-portrait-bw.jpg");
+const crops = {
+  // 4:5 hero frame, centred on the face
+  "ayush-portrait": { box: { left: 226, top: 254, width: 800, height: 1000 }, widths: [500, 800], jpg: 800 },
+  // square for About
+  "ayush-square": { box: { left: 0, top: 0, width: 1254, height: 1254 }, widths: [700, 1100] },
+  // face for the small talk-card avatar
+  "ayush-face": { box: { left: 380, top: 330, width: 500, height: 500 }, widths: [192] },
+};
+for (const [name, c] of Object.entries(crops)) {
+  for (const w of c.widths) {
+    await sharp(portrait).extract(c.box).resize({ width: w }).webp({ quality: 84 }).toFile(path.join(OUT, `${name}-${w}.webp`));
+  }
+  if (c.jpg) await sharp(portrait).extract(c.box).resize({ width: c.jpg }).jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(OUT, `${name}-${c.jpg}.jpg`));
 }
-const clean = sharp(data, { raw: info });
-for (const w of [640, 800, 1100]) {
-  await clean.clone().resize({ width: w }).webp({ quality: 85, alphaQuality: 90 }).toFile(path.join(OUT, `ayush-cutout-${w}.webp`));
-}
-await clean.clone().resize({ width: 1100 }).png({ compressionLevel: 9 }).toFile(path.join(OUT, "ayush-cutout-1100.png"));
 console.log("ok portrait");

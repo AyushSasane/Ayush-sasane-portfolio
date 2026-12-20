@@ -48,7 +48,7 @@ const jsonLd = {
       jobTitle: site.role,
       email: `mailto:${site.email}`,
       url: site.url,
-      image: `${site.url}/img/ayush-cutout-640.webp`,
+      image: `${site.url}/img/ayush-portrait-800.jpg`,
       address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "IN" },
       knowsAbout: site.stack,
     },

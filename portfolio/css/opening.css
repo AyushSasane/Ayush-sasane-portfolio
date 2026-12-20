@@ -1,0 +1,155 @@
+/* Put the action where the delivery lands. */
+.ts-courier {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);
+  min-block-size: min(96svh, 78vw);
+  padding: var(--space);
+  gap: clamp(.85rem, 1.65vw, 2rem);
+  align-items: center;
+  grid-template-columns: 3fr 1.8fr 3fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "menu . ."
+    "title title other"
+    "context work other"
+    ". . action";
+}
+.ts-courier > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+:where(.ts-courier :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-courier > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1.35rem;
+  font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  flex-direction: column;
+  align-items: start;
+  justify-self: start;
+  align-self: start;
+}
+.ts-courier > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(1.9rem, 6.1vw, 8rem);
+  font-weight: 635;
+  letter-spacing: -0.024em;
+  line-height: 0.99;
+}
+.ts-courier > .context {
+  grid-area: context;
+  font-size: clamp(1.125rem, 1.56vw, 2rem);
+  max-inline-size: 41ch;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  align-self: start;
+}
+.ts-courier > .work {
+  grid-area: work;
+  padding-block-start: 5svh;
+}
+.ts-courier > .other {
+  grid-area: other;
+  align-self: end;
+}
+.ts-courier > .action {
+  grid-area: action;
+  justify-self: start;
+  min-inline-size: min-content;
+  overflow-wrap: break-word;
+  justify-self: end;
+  text-align: end;
+}
+.ts-courier > .work :is(img,svg) {
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: 29svh;
+  margin-inline: auto 0;
+}
+.ts-courier > .other :is(img,svg) {
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: 60svh;
+  margin-inline: auto 0;
+}
+@media not all and (max-width: 760px) {
+  .ts-courier > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }
+}
+@media (max-width: 760px) {
+  .ts-courier {
+    grid-template-columns: 2fr 3fr 3fr;
+    grid-template-rows: auto auto auto auto auto auto;
+    grid-template-areas:
+      "menu menu menu"
+      "title title title"
+      "context context context"
+      "work work ."
+      ". other other"
+      "action action action";
+    min-block-size: auto;
+  }
+  .ts-courier > .menu {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .ts-courier > .title {
+    font-size: clamp(1.65rem, 10.4vw, 14rem);
+  }
+  .ts-courier > .work {
+    padding-block-start: 0;
+  }
+  .ts-courier > .action {
+    box-sizing: border-box;
+    min-inline-size: auto;
+    max-inline-size: 100%;
+  }
+  .ts-courier > .work :is(img,svg) {
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: 28svh;
+    margin-inline: 0 auto;
+  }
+  .ts-courier > .other :is(img,svg) {
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: 31svh;
+    margin-inline: auto 0;
+  }
+}
+.ts-courier {
+  font-family: "Figtree", system-ui, sans-serif;
+}
+.ts-courier > .title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 560;
+  letter-spacing: normal;
+}
+.ts-courier > .menu {
+  font-weight: 480;
+  letter-spacing: normal;
+}
+.ts-courier > .menu > :is([rel~=home],[data-ts-home]) {
+  font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 680;
+  letter-spacing: normal;
+}
+.ts-courier :where(button, input, select, textarea) {
+  font: inherit;
+}
+.ts-courier [hidden]:not([hidden="until-found"]) {
+  display: none;
+}

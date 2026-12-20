@@ -2,12 +2,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
-import { projects } from "@/content/projects";
-import { PhoneFrame } from "./ui";
 import { TalkLink } from "./TalkLink";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const spoki = projects.find((p) => p.slug === "spoki")!;
 
 /** Signature move 1: the name's letters rise in, one after another. */
 function RisingWord({ word, delay, reduce }: { word: string; delay: number; reduce: boolean | null }) {
@@ -28,27 +25,11 @@ function RisingWord({ word, delay, reduce }: { word: string; delay: number; redu
   );
 }
 
-function WorkCard({ className = "" }: { className?: string }) {
-  return (
-    <a href={`/work/${spoki.slug}/`} className={`group block rounded-3xl border border-line bg-surface p-3 shadow-soft transition-transform hover:-translate-y-1 ${className}`}>
-      <PhoneFrame shot={spoki.shots[0]} sizes="(min-width: 1024px) 200px, 28vw" className="mx-auto w-full" />
-      <span className="mt-3 flex items-center justify-between gap-2 px-1 text-sm">
-        <span className="font-semibold">{spoki.name}</span>
-        <span className="hidden text-muted sm:inline">/Mobile app</span>
-      </span>
-    </a>
-  );
-}
-
 function TalkCard() {
   return (
-    <TalkLink
-      className="group w-full max-w-md items-center gap-4 rounded-3xl bg-ink p-3 pr-4 text-paper shadow-soft transition-transform hover:-translate-y-1"
-    >
-      <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-accent" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/ayush-cutout-640.webp" alt="" width={640} height={638} className="absolute inset-x-0 bottom-0 w-full translate-y-1 scale-[1.35]" />
-      </span>
+    <TalkLink className="group w-full max-w-md items-center gap-4 rounded-3xl bg-ink p-3 pr-4 text-paper shadow-soft transition-transform hover:-translate-y-1">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/img/ayush-face-192.webp" alt="" width={192} height={192} className="size-16 shrink-0 rounded-2xl object-cover" />
       <span className="min-w-0 flex-1">
         <span className="block text-sm text-paper/70">Let&rsquo;s talk about your app</span>
         <span className="block font-display text-xl font-bold leading-tight">{site.name}</span>
@@ -61,6 +42,35 @@ function TalkCard() {
   );
 }
 
+/** Signature move 2: the framed portrait scales in while its orange print block slides out behind it. */
+function Portrait({ reduce }: { reduce: boolean | null }) {
+  return (
+    <div className="relative">
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0 rounded-[2rem] bg-accent"
+        initial={reduce ? false : { x: "0%", y: "0%" }}
+        animate={{ x: "-6%", y: "5%" }}
+        transition={{ duration: 1, ease, delay: 0.45 }}
+      />
+      <motion.figure
+        className="relative overflow-hidden rounded-[2rem] bg-[#d9d9d7] shadow-soft"
+        initial={reduce ? false : { scale: 0.94, y: 24 }}
+        animate={{ scale: 1, y: 0 }}
+        transition={{ duration: 1.1, ease, delay: 0.2 }}
+      >
+        <picture>
+          <source type="image/webp" srcSet="/img/ayush-portrait-500.webp 500w, /img/ayush-portrait-800.webp 800w" sizes="(min-width: 1024px) 440px, 88vw" />
+          <img src="/img/ayush-portrait-800.jpg" alt="Black and white portrait of Ayush Sasane" width={800} height={1000} fetchPriority="high" className="block aspect-[4/5] h-auto w-full object-cover" />
+        </picture>
+        <figcaption className="absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm md:left-4 md:top-4 md:text-sm">
+          {site.role} · {site.city}
+        </figcaption>
+      </motion.figure>
+    </div>
+  );
+}
+
 export function Hero() {
   const reduce = useReducedMotion();
 
@@ -68,59 +78,33 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-16 md:pt-20">
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 px-5 pb-10 md:px-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1fr_minmax(0,1fr)_1fr] lg:grid-rows-[auto_1fr_auto] lg:pb-0">
-        {/* Status + one-liner + CTA (left column on desktop) */}
-        <div className="order-1 pt-8 lg:col-start-1 lg:row-start-1 lg:pt-14">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm font-medium">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22c55e] opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-[#16a34a]" />
-            </span>
-            Available for new projects · {site.city}, {site.country}
-          </p>
-        </div>
+      <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 px-5 pb-10 md:px-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_1fr_auto] lg:gap-x-12 lg:pb-0">
+        <p className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm font-medium lg:col-start-1 lg:row-start-2 lg:mt-10">
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22c55e] opacity-60 motion-reduce:hidden" />
+            <span className="relative inline-flex size-2 rounded-full bg-[#16a34a]" />
+          </span>
+          Available for new projects · {site.city}, {site.country}
+        </p>
 
-        <h1 id="hero-title" className="order-2 mt-6 font-display text-[clamp(4.25rem,21vw,7rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.035em] lg:z-10 lg:col-span-3 lg:col-start-1 lg:row-start-3 lg:mt-0 lg:flex lg:justify-between lg:text-[clamp(5.5rem,10.4vw,11.5rem)]">
+        <h1 id="hero-title" className="mt-6 font-display text-[min(21vw,7rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.035em] lg:col-span-2 lg:row-start-5 lg:mt-2 lg:flex lg:justify-between lg:text-[clamp(5rem,11.2vw,10.75rem)]">
           <span className="sr-only">{site.name}, {site.role}</span>
           <RisingWord word={site.firstName} delay={0.1} reduce={reduce} />
           <RisingWord word={site.lastName} delay={0.3} reduce={reduce} />
         </h1>
 
-        {/* Signature move 2: portrait scales in over the orange circle. */}
-        <div className="relative order-3 mx-auto mt-6 w-full max-w-[520px] lg:z-20 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-end">
-          <motion.div
-            aria-hidden="true"
-            className="absolute inset-x-[8%] bottom-[6%] aspect-square rounded-full bg-accent"
-            initial={reduce ? false : { scale: 0.6 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1, ease, delay: 0.15 }}
-          />
-          <motion.picture
-            className="relative block"
-            initial={reduce ? false : { scale: 0.94, y: 24 }}
-            animate={{ scale: 1, y: 0 }}
-            transition={{ duration: 1.1, ease, delay: 0.25 }}
-          >
-            <source type="image/webp" srcSet="/img/ayush-cutout-640.webp 640w, /img/ayush-cutout-800.webp 800w, /img/ayush-cutout-1100.webp 1100w" sizes="(min-width: 1024px) 32vw, (min-width: 560px) 520px, 92vw" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/ayush-cutout-1100.png" alt="Ayush Sasane, smiling with arms crossed" width={1100} height={1096} fetchPriority="high" className="block h-auto w-full" />
-          </motion.picture>
-          <div className="absolute -bottom-4 right-0 w-[34%] max-w-[170px] lg:hidden">
-            <WorkCard />
-          </div>
+        {/* The framed portrait fills the right-hand space beside the offer. */}
+        <div className="mx-auto mt-8 w-[88%] max-w-[420px] pl-[5%] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mx-0 lg:mt-0 lg:w-[min(440px,calc((100svh-21rem)*0.8))] lg:max-w-none lg:self-center lg:justify-self-end lg:pl-0">
+          <Portrait reduce={reduce} />
         </div>
 
-        <div className="order-4 mt-10 lg:col-start-1 lg:row-start-2 lg:mt-8 lg:self-start lg:pr-6">
-          <p className="max-w-[34ch] font-display text-[clamp(1.5rem,2.6vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.01em] text-balance">
+        <div className="mt-10 lg:col-start-1 lg:row-start-3 lg:mt-8">
+          <p className="max-w-[24ch] font-display text-[clamp(1.6rem,3.3vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.015em] text-balance">
             {site.oneLiner}
           </p>
-          <div className="mt-8">
+          <div className="mt-8 lg:mt-10">
             <TalkCard />
           </div>
-        </div>
-
-        <div className="hidden lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:flex lg:items-center lg:justify-end lg:pt-14">
-          <WorkCard className="w-[220px] rotate-[3deg]" />
         </div>
       </div>
     </section>

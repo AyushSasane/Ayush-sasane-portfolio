@@ -48,3 +48,6 @@ body {
 
 .text-balance { text-wrap: balance; }
 .text-pretty { text-wrap: pretty; }
+
+/* Long words and emails wrap instead of pushing the page sideways at large text sizes. */
+p, h1, h2, h3, a { overflow-wrap: break-word; }

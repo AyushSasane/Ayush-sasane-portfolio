@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayush Sasane · Freelance full stack developer</title>
+  <meta name="description" content="Ayush Sasane builds mobile and web apps for businesses: the customer app, the admin panel and the backend behind them. React Native, React, Next.js and Node.js.">
+  <meta name="theme-color" content="#f3eddf">
+  <link rel="preload" href="img/crm-gallery-dashboard.jpg" as="image">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/opening.css">
+  <link rel="stylesheet" href="css/body.css">
+  <link rel="stylesheet" href="css/button.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body id="top">
+
+<header class="ts-courier">
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <a href="#top" rel="home">Ayush Sasane</a>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact" data-ts-keep>Contact</a>
+  </nav>
+  <h1 class="title">Mobile and web apps, built end to end.</h1>
+  <p class="context">I’m Ayush Sasane, a freelance full stack developer. During my internships I built five apps on my own, from a school management CRM to community and marketplace apps: the customer app, the admin panel and the backend behind them.</p>
+  <div class="work">
+    <img src="img/crm-gallery-dashboard.jpg" width="1800" height="978" alt="Mindspark Edutech CRM dashboard with school, revenue, student and lead reports">
+  </div>
+  <div class="other">
+    <img class="phone" src="img/spoki-gallery-1.jpg" width="636" height="1400" alt="SPOKI app home screen with stories and an AI speaking coach">
+  </div>
+  <div class="action">
+    <a class="ts-button" href="mailto:ayushsasane@gmail.com?subject=New%20project">Start a project</a>
+  </div>
+</header>
+
+<main class="ts-flow">
+
+  <!-- Mindspark CRM: one complete run of screens -->
+  <section class="piece-2" id="work" aria-labelledby="crm-title">
+    <div class="records">
+      <h2 class="project-name" id="crm-title">Mindspark Edutech CRM</h2>
+      <p class="lede">A CRM for education teams to manage leads, students, payments and daily operations, on the web and on mobile.</p>
+      <ul class="features">
+        <li><strong>Leads and follow-ups.</strong> Capture enquiries, track lead history, record field visits and convert leads into students.</li>
+        <li><strong>Schools and learning.</strong> Manage schools, students, courses, trainers, rosters and lecture records.</li>
+        <li><strong>Payments and operations.</strong> Track instalments, expenses, reimbursements, inventory, project kits and vendors.</li>
+        <li><strong>Team visibility.</strong> Business dashboards, campaigns and partners, plus a customer portal.</li>
+      </ul>
+      <div class="switch" role="group" aria-label="CRM screens" data-switch="crm">
+        <button type="button" aria-pressed="true" data-src="img/crm-gallery-dashboard.jpg" data-alt="CRM dashboard with school, revenue, student and lead reports" data-caption="School, revenue, student and lead reports.">Dashboard</button>
+        <button type="button" aria-pressed="false" data-src="img/crm-gallery-staff.jpg" data-alt="CRM staff and users list with roles and actions" data-caption="Staff accounts, roles and access.">Staff and users</button>
+        <button type="button" aria-pressed="false" data-src="img/crm-gallery-followups.jpg" data-alt="CRM follow-ups board grouped by status" data-caption="Every open follow-up, grouped by status.">Follow-ups</button>
+        <button type="button" aria-pressed="false" data-src="img/crm-gallery-courses.jpg" data-alt="CRM courses screen listing learning courses by grade" data-caption="Courses by grade, with programme details.">Courses</button>
+      </div>
+      <p><a class="go" href="https://crm.mindsparkedutech.com/" rel="noopener">Visit the CRM</a></p>
+    </div>
+    <figure class="work screen" data-switch-view="crm">
+      <img src="img/crm-gallery-dashboard.jpg" width="1800" height="978" alt="CRM dashboard with school, revenue, student and lead reports" loading="lazy">
+      <figcaption aria-live="polite">School, revenue, student and lead reports.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SPOKI: keep one screen, swap the one beside it -->
+  <section class="piece-3" aria-labelledby="spoki-title">
+    <h2 class="heading" id="spoki-title">SPOKI: practise spoken English with an AI coach</h2>
+    <figure class="work">
+      <img class="phone" src="img/spoki-gallery-1.jpg" width="636" height="1400" alt="SPOKI home screen with stories and speaking practice" loading="lazy">
+      <figcaption>Home: stories and speaking practice in one place.</figcaption>
+    </figure>
+    <figure class="other" data-switch-view="spoki">
+      <img class="phone" src="img/spoki-gallery-2.jpg" width="636" height="1400" alt="SPOKI screen for choosing an AI coach" loading="lazy">
+      <figcaption aria-live="polite">Pick a coach, then start talking.</figcaption>
+    </figure>
+    <div class="context">
+      <p>An English learning app where people practise conversations, learn through stories and follow their progress. They chat with an AI by text or voice, with speech transcription and spoken replies, and take quizzes on the stories. Free and premium plans, with an admin side for stories, users and feedback.</p>
+      <div class="switch" role="group" aria-label="SPOKI screens" data-switch="spoki">
+        <button type="button" aria-pressed="true" data-src="img/spoki-gallery-2.jpg" data-alt="SPOKI screen for choosing an AI coach" data-caption="Pick a coach, then start talking.">Choose a coach</button>
+        <button type="button" aria-pressed="false" data-src="img/spoki-gallery-3.jpg" data-alt="SPOKI voice conversation with an AI coach" data-caption="A voice conversation, transcribed as you speak.">Voice conversation</button>
+        <button type="button" aria-pressed="false" data-src="img/spoki-gallery-4.jpg" data-alt="SPOKI learning history with past stories" data-caption="Past stories and sessions to revisit.">Learning history</button>
+      </div>
+      <p><a class="go" href="https://play.google.com/store/apps/details?id=com.spokiai" rel="noopener">SPOKI on Google Play</a></p>
+    </div>
+  </section>
+
+  <!-- Shri Patan Jain Mandal: change of scale, dark ground -->
+  <section class="piece-4" aria-labelledby="spjm-title">
+    <div class="work trio">
+      <figure><img class="phone" src="img/spjm-gallery-1.jpg" width="636" height="1400" alt="Shri Patan Jain Mandal app home with events, institutes and family sections" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img class="phone" src="img/spjm-gallery-2.jpg" width="636" height="1400" alt="List of community institutes in the Shri Patan Jain Mandal app" loading="lazy"><figcaption>Institutes</figcaption></figure>
+      <figure><img class="phone" src="img/spjm-gallery-5.jpg" width="636" height="1400" alt="Digital member ID card with a QR code in the Shri Patan Jain Mandal app" loading="lazy"><figcaption>Digital member ID</figcaption></figure>
+    </div>
+    <div class="context">
+      <h2 class="project-name" id="spjm-title">Shri Patan Jain Mandal</h2>
+      <p>A community app that keeps members connected. Members share posts, browse profiles and chat with text and media. Families keep their records and matrimony listings in one place, alongside events, notifications, magazines, local businesses and member services. Each member gets a digital ID with a QR code.</p>
+      <p><a class="go" href="https://play.google.com/store/apps/details?id=app.patan.jainmandal.shree_patan_jain_mandal" rel="noopener">Shri Patan Jain Mandal on Google Play</a></p>
+    </div>
+  </section>
+
+  <!-- Two more apps, full banners -->
+  <section class="piece-5" aria-labelledby="more-title">
+    <div class="work">
+      <h2 class="heading" id="more-title">Two more apps</h2>
+      <div class="pair">
+        <article>
+          <img src="img/purana-bazar-poster.jpg" width="1600" height="533" alt="Purana Bazar Machinery banner" loading="lazy">
+          <h3>Purana Bazar</h3>
+          <p>A machinery marketplace. Buyers browse listings with photos, details and location maps, then send enquiries. Admins approve, edit, restore and mark machines as sold, and manage categories, users and media.</p>
+          <p><a class="go" href="https://play.google.com/store/apps/details?id=com.tbi.puranabazar" rel="noopener">Purana Bazar on Google Play</a></p>
+        </article>
+        <article>
+          <img src="img/vahansetu-poster.jpg" width="1600" height="533" alt="VahanSetu banner" loading="lazy">
+          <h3>VahanSetu</h3>
+          <p>A QR sticker for your vehicle. Owners register vehicles and generate stickers. Anyone can scan a sticker or enter its ID on the web to notify the owner. Includes emergency contacts and a multilingual mobile interface.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Index by name -->
+  <section class="piece-6" aria-labelledby="index-title">
+    <div class="records">
+      <h2 class="heading" id="index-title">All projects</h2>
+      <table class="index">
+        <thead><tr><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mindspark Edutech CRM</th><td>CRM for education teams</td><td><a href="https://crm.mindsparkedutech.com/" rel="noopener">Web</a> and mobile</td></tr>
+          <tr><th scope="row">SPOKI</th><td>AI English speaking practice</td><td><a href="https://play.google.com/store/apps/details?id=com.spokiai" rel="noopener">Google Play</a></td></tr>
+          <tr><th scope="row">Shri Patan Jain Mandal</th><td>Community and member services</td><td><a href="https://play.google.com/store/apps/details?id=app.patan.jainmandal.shree_patan_jain_mandal" rel="noopener">Google Play</a></td></tr>
+          <tr><th scope="row">Purana Bazar</th><td>Machinery marketplace</td><td><a href="https://play.google.com/store/apps/details?id=com.tbi.puranabazar" rel="noopener">Google Play</a></td></tr>
+          <tr><th scope="row">VahanSetu</th><td>QR stickers that reach vehicle owners</td><td>Mobile app and web lookup</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Role -->
+  <section class="piece-7" id="about" aria-labelledby="about-title">
+    <div class="context">
+      <h2 class="heading" id="about-title">One developer, the whole app</h2>
+      <p>I work with React Native, React, Next.js and Node.js. On each of these projects I built the mobile screens, the admin panel and the backend services myself.</p>
+      <p>So you talk to one person about the customer app, the admin tools and the backend that connects them.</p>
+      <p class="stack">Mobile apps · Web apps · Backend APIs · Admin dashboards</p>
+    </div>
+    <figure class="work">
+      <img class="portrait" src="img/ayush-profile.jpg" width="1000" height="996" alt="Ayush Sasane" loading="lazy">
+    </figure>
+  </section>
+
+  <!-- Services -->
+  <section class="piece-8" id="services" aria-labelledby="services-title">
+    <dl class="work services">
+      <div><dt>Mobile apps</dt><dd>Android and iOS apps with login, messaging, notifications, payments, and camera or QR features.</dd></div>
+      <div><dt>Web portals and dashboards</dt><dd>Websites, customer portals and admin dashboards to run your business.</dd></div>
+      <div><dt>Backend APIs and databases</dt><dd>APIs, databases, user accounts and file uploads behind your app or website.</dd></div>
+      <div><dt>AI features</dt><dd>Chat and voice features, like the AI conversations and learning tools in SPOKI.</dd></div>
+    </dl>
+    <h2 class="heading" id="services-title">Need an app or a website?</h2>
+    <div class="action">
+      <a class="ts-button" href="mailto:ayushsasane@gmail.com?subject=Project%20enquiry">Discuss your project</a>
+    </div>
+  </section>
+
+  <!-- Enquiry -->
+  <section class="piece-9" id="contact" aria-labelledby="contact-title">
+    <div class="context">
+      <h2 class="heading" id="contact-title">Tell me about your project</h2>
+      <p>What should it do, who will use it, and when do you need it? Email is best. You can also call or message me on WhatsApp.</p>
+    </div>
+    <div class="action contact">
+      <a class="ts-button" href="mailto:ayushsasane@gmail.com?subject=New%20project">ayushsasane@gmail.com</a>
+      <ul>
+        <li><a href="https://wa.me/919881802434" rel="noopener">WhatsApp</a></li>
+        <li><a href="tel:+919881802434">+91 98818 02434</a></li>
+        <li><a href="tel:+919209429041">+91 92094 29041</a></li>
+        <li><a href="https://ayushsasane-portfolio.netlify.app/Ayush-Sasane-Portfolio.pdf" rel="noopener">Portfolio PDF</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Ayush Sasane</p>
+  <p>Project names and logos belong to their owners.</p>
+</footer>
+
+</body>
+</html>
