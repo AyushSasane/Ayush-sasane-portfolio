@@ -89,9 +89,9 @@ function WorkBody({ p, featured = false }: { p: Project; featured?: boolean }) {
         ))}
       </ul>
       {stat && (
-        <p className="mt-6 flex items-baseline gap-2">
+        <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
           <span className="font-display text-3xl font-extrabold">{stat.value}</span>
-          <span className="text-sm font-medium text-muted">{stat.label}</span>
+          <span className="min-w-0 break-all text-sm font-medium text-muted">{stat.label}</span>
         </p>
       )}
       {p.tech?.length ? (
