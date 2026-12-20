@@ -249,7 +249,7 @@ export function Process() {
         <SectionHead id="process-title" title="How we'll work together" lede="Four steps, and you know what you get at each one." />
       </Reveal>
       <Reveal>
-        <ProcessMetronome steps={process} />
+        <ProcessMetronome steps={process} period={6.4} />
       </Reveal>
     </section>
   );
