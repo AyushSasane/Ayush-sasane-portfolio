@@ -45,8 +45,9 @@ function Portrait({ reduce, go }: { reduce: boolean | null; go: boolean }) {
     <div className="relative mx-auto aspect-square w-[var(--d)] [--d:min(82vw,400px)] lg:[--d:min(36vw,calc(100svh-15rem),540px)]">
       <motion.div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 h-[calc(var(--d)*5)] w-full rounded-full bg-accent"
-        style={{ transformOrigin: "50% calc(100% - var(--d) / 2)", rotate: 45 }}
+        // Inset 3px so the photo's round end fully covers the band's: no orange hairline under the shirt.
+        className="absolute bottom-[3px] left-[3px] h-[calc(var(--d)*5)] w-[calc(100%-6px)] rounded-full bg-accent"
+        style={{ transformOrigin: "50% calc(100% - (var(--d) - 6px) / 2)", rotate: 45 }}
         initial={reduce ? false : { y: "30%" }}
         animate={go || reduce ? { y: 0 } : undefined}
         transition={{ duration: 1.1, ease }}
@@ -64,7 +65,7 @@ function Portrait({ reduce, go }: { reduce: boolean | null; go: boolean }) {
           sizes={cutoutSizes}
           alt="Ayush Sasane, smiling, in a patterned shirt"
           width={900}
-          height={835}
+          height={836}
           fetchPriority="high"
           className="absolute bottom-0 left-1/2 w-[112%] max-w-none -translate-x-1/2"
         />
