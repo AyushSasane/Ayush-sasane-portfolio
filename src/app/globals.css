@@ -68,7 +68,13 @@ html:not(.intro-skip):not(.intro-done) #site-logo { visibility: hidden; animatio
 @keyframes intro-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 @keyframes intro-show { to { visibility: visible; } }
 
-/* Web project tour: the active tab's progress bar, which also times the next screen. */
-@keyframes tour-progress { from { width: 0; } to { width: 100%; } }
-.tour-progress { animation: tour-progress linear both; }
+/* Web project tour: the active module's progress bar, which also times the next screen.
+   It fills across the chip on phones and down the list's edge on desktop. */
+@keyframes tour-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tour-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.tour-progress { animation: tour-x linear both; transform-origin: left; }
 .tour-paused { animation-play-state: paused; }
+@media (min-width: 64rem) { .tour-progress { animation-name: tour-y; transform-origin: top; } }
+@keyframes tour-fade { from { opacity: 0; } to { opacity: 1; } }
+.tour-fade { animation: tour-fade 0.4s ease both; }
+@media (prefers-reduced-motion: reduce) { .tour-fade { animation: none; } }
