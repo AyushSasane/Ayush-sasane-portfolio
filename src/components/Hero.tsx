@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import { TalkLink } from "./TalkLink";
-import { useIntroDone } from "./intro-state";
+import { useIntroRevealed } from "./intro-state";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const cutoutSrcSet = "/img/ayush-cutout-560.webp 560w, /img/ayush-cutout-720.webp 720w, /img/ayush-cutout-900.webp 900w";
@@ -55,7 +55,7 @@ function Portrait({ reduce, go }: { reduce: boolean | null; go: boolean }) {
         className="portrait-mask absolute inset-x-0 bottom-0 h-[130%]"
         initial={reduce ? false : { scale: 0.94, y: 20 }}
         animate={go || reduce ? { scale: 1, y: 0 } : undefined}
-        transition={{ duration: 1.1, ease, delay: 0.1 }}
+        transition={{ duration: 1.1, ease, delay: 0.05 }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -80,7 +80,7 @@ export function Hero() {
   preload("/img/ayush-cutout-900.webp", { as: "image", imageSrcSet: cutoutSrcSet, imageSizes: cutoutSizes, fetchPriority: "high", type: "image/webp" });
   const reduce = useReducedMotion();
   // Hero motion waits for the intro: "Ayush." lands in the navbar, then the page rises in.
-  const go = useIntroDone();
+  const go = useIntroRevealed();
 
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-16 md:pt-20">
@@ -93,7 +93,7 @@ export function Hero() {
           className="relative lg:order-1"
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={go || reduce ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.8, ease, delay: 0.1 }}
+          transition={{ duration: 0.9, ease, delay: 0.2 }}
         >
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-medium">
             <span className="relative flex size-2">
@@ -104,7 +104,7 @@ export function Hero() {
           </p>
 
           <h1 id="hero-title" className="mt-6 max-w-[13ch] font-display text-[clamp(2.75rem,11vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.025em] text-balance lg:text-[clamp(3.25rem,5.2vw,5.25rem)]">
-            <Line delay={0.15} reduce={reduce} go={go}>{site.headline}</Line>
+            <Line delay={0.25} reduce={reduce} go={go}>{site.headline}</Line>
             <span className="sr-only">{site.headline}</span>
           </h1>
 

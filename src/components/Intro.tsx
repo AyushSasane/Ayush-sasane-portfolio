@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { animate } from "motion/react";
-import { introSkipped, markIntroDone } from "./intro-state";
+import { introSkipped, markIntroDone, markIntroRevealed } from "./intro-state";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const travel = [0.76, 0, 0.24, 1] as const;
@@ -69,7 +69,9 @@ export function Intro() {
       const logo = document.getElementById("site-logo");
       const from = word.current!.getBoundingClientRect();
       const to = logo?.getBoundingClientRect();
-      run(glass.current!, { opacity: 0 }, { duration: 0.9, ease: "easeInOut" });
+      // The page rises in under the clearing glass, in the same beat as the name's journey.
+      markIntroRevealed();
+      run(glass.current!, { opacity: 0 }, { duration: 1, ease: "easeInOut" });
       if (to && to.width > 0) {
         await run(
           word.current!,
