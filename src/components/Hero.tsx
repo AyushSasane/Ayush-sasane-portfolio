@@ -8,7 +8,7 @@ import { useIntroRevealed } from "./intro-state";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const cutoutSrcSet = "/img/ayush-cutout-560.webp 560w, /img/ayush-cutout-720.webp 720w, /img/ayush-cutout-900.webp 900w";
-const cutoutSizes = "(min-width: 1024px) 560px, 90vw";
+const cutoutSizes = "(min-width: 1024px) 620px, 100vw";
 
 /** The dark card from the first version: your face, your full name, one tap to talk. */
 function TalkCard() {
@@ -42,7 +42,7 @@ function Line({ children, delay, reduce, go }: { children: React.ReactNode; dela
 /** Signature move 2: the orange band slides in along its diagonal and the portrait rises out of its round end. */
 function Portrait({ reduce, go }: { reduce: boolean | null; go: boolean }) {
   return (
-    <div className="relative mx-auto aspect-square w-[var(--d)] [--d:min(82vw,400px)] lg:[--d:min(36vw,calc(100svh-15rem),540px)]">
+    <div className="relative mx-auto mt-[calc(var(--d)*0.3)] aspect-square w-[var(--d)] [--d:min(72vw,360px)] lg:[--d:min(30vw,calc((100svh-12rem)/1.35),440px)]">
       <motion.div
         aria-hidden="true"
         // Inset 3px so the photo's round end fully covers the band's: no orange hairline under the shirt.
@@ -53,7 +53,7 @@ function Portrait({ reduce, go }: { reduce: boolean | null; go: boolean }) {
         transition={{ duration: 1.1, ease }}
       />
       <motion.div
-        className="portrait-mask absolute inset-x-0 bottom-0 h-[130%]"
+        className="portrait-mask absolute inset-x-0 bottom-0 h-[140%]"
         initial={reduce ? false : { scale: 0.94, y: 20 }}
         animate={go || reduce ? { scale: 1, y: 0 } : undefined}
         transition={{ duration: 1.1, ease, delay: 0.05 }}
@@ -67,7 +67,7 @@ function Portrait({ reduce, go }: { reduce: boolean | null; go: boolean }) {
           width={900}
           height={836}
           fetchPriority="high"
-          className="absolute bottom-0 left-1/2 w-[112%] max-w-none -translate-x-1/2"
+          className="absolute bottom-0 left-1/2 w-[140%] max-w-none -translate-x-1/2"
         />
       </motion.div>
       <p className="absolute bottom-[6%] -left-4 hidden rounded-full bg-paper px-4 py-2 text-sm font-semibold shadow-soft ring-1 ring-ink/5 lg:block">
