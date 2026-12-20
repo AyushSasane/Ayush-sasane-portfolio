@@ -94,12 +94,12 @@ export default function WebTour({ p }: { p: Project }) {
       >
         <div
           ref={stageRef}
-          className="relative mt-8 overflow-hidden rounded-[var(--radius-card)] px-[4%] pt-[5%] md:mt-10 md:px-[6%] md:pt-[4.5%]"
-          style={{ backgroundColor: p.pastel ?? p.tint, perspective: "1800px" }}
+          className="relative mt-8 overflow-hidden rounded-[var(--radius-card)] bg-ink px-[4%] pt-[5%] md:mt-10 md:px-[6%] md:pt-[4.5%]"
+          style={{ perspective: "1800px" }}
         >
           <motion.div
             style={calm ? undefined : { rotateX, scale, y }}
-            className="relative -mb-[9%] origin-bottom overflow-hidden rounded-t-xl bg-paper shadow-[0_2px_0_rgb(17_17_17/0.04),0_40px_80px_-30px_rgb(17_17_17/0.35)] ring-1 ring-ink/10 md:rounded-t-2xl"
+            className="relative -mb-[9%] origin-bottom overflow-hidden rounded-t-xl bg-paper shadow-[0_40px_90px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/15 md:rounded-t-2xl"
           >
             {/* browser bar */}
             <div className="flex items-center gap-3 border-b border-line bg-surface/70 px-3 py-2 md:px-4 md:py-2.5" aria-hidden="true">

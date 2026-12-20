@@ -43,7 +43,6 @@ export const projects: Project[] = [
       { title: "Team visibility", text: "Business dashboards, campaigns and partners, plus customer portal access." },
     ],
     tint: "#F4EEDB",
-    pastel: "#FBEFC8", // Mindspark gold
     tour: [
       { label: "Dashboard", text: "Schools, collections, enrolments and conversions in one view.", focus: "30% 0%", shot: web("crm-web-dashboard", "CRM dashboard with schools, collections, students, applications and lead trends") },
       { label: "AI assistant", text: "Add a lead, log a call or record an expense by asking. Nothing saves until you confirm.", focus: "100% 0%", shot: web("crm-web-assistant", "CRM assistant panel with quick tasks such as adding a lead or logging a call") },
