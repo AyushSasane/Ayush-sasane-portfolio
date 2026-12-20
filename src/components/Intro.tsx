@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { animate } from "motion/react";
-import { INTRO_SEEN_KEY, introSkipped, markIntroDone } from "./intro-state";
+import { introSkipped, markIntroDone } from "./intro-state";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const travel = [0.76, 0, 0.24, 1] as const;
@@ -20,11 +20,9 @@ export function Intro() {
   const letters = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = !!sessionStorage.getItem(INTRO_SEEN_KEY);
-    } catch {}
-    if (introSkipped() || seen) {
+    // Plays on every fresh load of the home page; not again when you come back to it inside the same load.
+    const playedThisLoad = document.documentElement.classList.contains("intro-done");
+    if (introSkipped() || playedThisLoad) {
       markIntroDone();
       setGone(true);
       return;

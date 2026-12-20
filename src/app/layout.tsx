@@ -25,7 +25,7 @@ const switzer = localFont({
 });
 
 // Runs before first paint: decides whether the home-page intro plays, so the page never flashes.
-const introScript = `(function(){var d=document.documentElement;try{if(location.pathname!=="/"||sessionStorage.getItem("intro-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro-skip")}catch(e){d.classList.add("intro-skip")}})()`;
+const introScript = `(function(){var d=document.documentElement;try{if(location.pathname!=="/"||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro-skip")}catch(e){d.classList.add("intro-skip")}})()`;
 
 const title = `${site.name} · Freelance app developer in ${site.city}`;
 const description = `${site.oneLiner} Based in ${site.city}, ${site.country}.`;
