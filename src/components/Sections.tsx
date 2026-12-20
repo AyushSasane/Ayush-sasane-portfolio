@@ -1,10 +1,11 @@
 import { ArrowUpRight, Mail, MessageCircle, Plus, Play } from "lucide-react";
 import { faqs, process, reasons, services, site, emailHref, whatsappHref } from "@/content/site";
 import { getProject, projects, type Project } from "@/content/projects";
-import { BrowserFrame, GitHubIcon, LinkedInIcon, Pic, PhoneFrame, SectionHead } from "./ui";
+import { GitHubIcon, LinkedInIcon, SectionHead } from "./ui";
 import { Reveal } from "./Reveal";
 import { ContactForm } from "./ContactForm";
 import ProcessMetronome from "./ProcessMetronome";
+import PhoneDeck, { type DeckProject } from "./PhoneDeck";
 
 const shell = "mx-auto max-w-[1440px] px-5 md:px-10";
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -18,123 +19,33 @@ export function StoreLink({ href, label = "Google Play", className = "" }: { hre
   );
 }
 
-/**
- * The work, shown big. Every visual sits on the project's tint in the same frame style, so the rows read as a set:
- * phones for apps, a browser for web software, and the full store banner (uncropped) where no screens are in yet.
- * To swap a banner for screens, add phone shots to that project in content/projects.ts; the row picks them up.
- */
-function WorkVisual({ p, featured = false }: { p: Project; featured?: boolean }) {
-  const [a, b, c] = p.shots;
-  if (a.kind === "phone") {
-    const phones = [a, b, c].filter(Boolean) as Project["shots"];
-    return (
-      <div className="absolute inset-0 flex items-center justify-center gap-[3%] px-[6%]">
-        {phones.map((s, k) => (
-          <PhoneFrame
-            key={s.src}
-            shot={s}
-            sizes="(min-width: 1024px) 220px, 30vw"
-            className={`w-[30%] max-w-[230px] ${phones.length === 3 && k === 1 ? "-translate-y-[4%]" : "translate-y-[6%]"}`}
-          />
-        ))}
-      </div>
-    );
-  }
-  if (a.kind === "browser") {
-    return featured && b ? (
-      <div className="absolute inset-0">
-        <BrowserFrame shot={b} sizes="(min-width: 1024px) 50vw, 80vw" className="absolute right-[4%] top-[12%] hidden w-[46%] opacity-90 md:block" />
-        <BrowserFrame shot={a} sizes="(min-width: 1024px) 60vw, 90vw" className="absolute left-[5%] top-[9%] w-[90%] md:w-[62%]" />
-      </div>
-    ) : (
-      <BrowserFrame shot={a} sizes="(min-width: 1024px) 50vw, 90vw" className="absolute left-[7%] top-[10%] w-[110%]" />
-    );
-  }
-  return (
-    <div className="absolute inset-0 grid place-items-center p-[7%]">
-      <Pic shot={a} sizes="(min-width: 1024px) 50vw, 90vw" className="h-auto w-full rounded-2xl shadow-soft" />
-    </div>
-  );
-}
+/** Projects that have a phone-shaped screen go in the deck; the rest get a text link until their screens are in. */
+const deckScreen = (p: Project) => p.deckScreen ?? p.shots.find((s) => s.kind === "phone");
 
-function WorkHead({ p, i, featured = false }: { p: Project; i: number; featured?: boolean }) {
-  return (
-    <div>
-      <p className="text-sm font-medium text-muted">
-        <span className="font-semibold text-ink">{num(i)} /</span> {p.category} · {p.platform}
-      </p>
-      <h3 id={`p-${p.slug}`} className={`mt-3 font-display font-extrabold leading-[0.95] tracking-[-0.02em] ${featured ? "text-[clamp(2.25rem,4.5vw,4rem)]" : "text-[clamp(2rem,3.4vw,3rem)]"}`}>
-        <a href={`/work/${p.slug}/`} className="hover:underline hover:decoration-2 hover:underline-offset-[6px]">{p.name}</a>
-      </h3>
-      <p className="mt-4 max-w-xl text-pretty text-lg text-ink/80">{p.summary}</p>
-    </div>
-  );
-}
+const deck: DeckProject[] = projects.flatMap((p) => {
+  const shot = deckScreen(p);
+  if (!shot) return [];
+  return [{
+    name: p.name,
+    type: p.category,
+    platform: p.platform,
+    // Only public numbers: the Google Play install count.
+    stat: p.installs ? `${p.installs} installs` : undefined,
+    text: p.summary,
+    screen: `${shot.src}-800.webp`,
+    screenSet: `${shot.src}-400.webp 400w, ${shot.src}-800.webp 800w`,
+    screenAlt: shot.alt,
+    bg: p.pastel ?? p.tint,
+    caseStudy: `/work/${p.slug}/`,
+    link: p.link && { label: p.link.store ? "Google Play" : "Live site", href: p.link.href, store: p.link.store },
+  }];
+});
+const notInDeck = projects.filter((p) => !deckScreen(p));
 
-function WorkBody({ p, featured = false }: { p: Project; featured?: boolean }) {
-  const caseStudy = `/work/${p.slug}/`;
-  // Only numbers and facts that are public: the Play install count, or a live address.
-  const stat = p.installs
-    ? { value: p.installs, label: "installs on Google Play" }
-    : p.link && !p.link.store
-      ? { value: "Live", label: p.link.href.replace(/^https?:\/\//, "").replace(/\/$/, "") }
-      : null;
-  return (
-    <div className={featured ? "" : "mt-5"}>
-      <ul className="space-y-2" aria-label="What it does">
-        {p.highlights.map((h) => (
-          <li key={h} className="flex gap-3">
-            <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" />
-            <span>{h}</span>
-          </li>
-        ))}
-      </ul>
-      {stat && (
-        <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-          <span className="font-display text-3xl font-extrabold">{stat.value}</span>
-          <span className="min-w-0 break-all text-sm font-medium text-muted">{stat.label}</span>
-        </p>
-      )}
-      {p.tech?.length ? (
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
-          {p.tech.map((t) => <li key={t} className="rounded-md bg-surface px-2.5 py-1 text-sm font-medium">{t}</li>)}
-        </ul>
-      ) : null}
-      <div className="mt-7 flex flex-wrap gap-2">
-        <a href={caseStudy} className="group/b inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-ink">
-          Case study<span className="sr-only">: {p.name}</span> <ArrowUpRight className="size-4 transition-transform group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" aria-hidden="true" />
-        </a>
-        {p.link && (
-          <a href={p.link.href} target="_blank" rel="noopener" className="group/b inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold ring-1 ring-ink/15 transition-colors hover:ring-ink">
-            {p.link.store ? <Play className="size-3 fill-current" aria-hidden="true" /> : null}
-            {p.link.store ? "Google Play" : "Live site"}<span className="sr-only">: {p.name}</span>
-            <ArrowUpRight className="size-4 transition-transform group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" aria-hidden="true" />
-          </a>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function VisualPanel({ p, featured = false, className = "" }: { p: Project; featured?: boolean; className?: string }) {
-  return (
-    <a href={`/work/${p.slug}/`} tabIndex={-1} aria-hidden="true" className={`block ${className}`}>
-      <div className="relative overflow-hidden rounded-[var(--radius-card)] transition-transform duration-500 ease-out group-hover:-translate-y-1" style={{ backgroundColor: p.tint }}>
-        <div className={featured ? "aspect-[4/3] md:aspect-[16/8]" : "aspect-[4/3] lg:aspect-[16/12]"} />
-        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.025]">
-          <WorkVisual p={p} featured={featured} />
-        </div>
-      </div>
-    </a>
-  );
-}
-
-/** Featured work: the strongest project across the full width, then one project per row, image and text alternating. */
 export function Work() {
-  const [lead, ...rest] = projects;
   return (
     <section id="work" aria-labelledby="work-title" className={`${shell} py-20 md:py-28`}>
-      <Reveal className="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
+      <Reveal className="mb-6 flex flex-col gap-4 md:mb-4 md:flex-row md:items-end md:justify-between">
         <h2 id="work-title" className="font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.02em]">
           Latest projects
         </h2>
@@ -142,35 +53,21 @@ export function Work() {
           <span className="inline-block">5 apps built</span> <span className="text-accent">·</span> <span className="inline-block">3 live on Google Play</span> <span className="text-accent">·</span> <span className="inline-block">1 live web CRM</span>
         </p>
       </Reveal>
-      <ul className="space-y-20 md:space-y-28">
-        <li>
-          <Reveal>
-            <article aria-labelledby={`p-${lead.slug}`} className="group">
-              <VisualPanel p={lead} featured />
-              <div className="mt-8 grid grid-cols-1 gap-x-16 gap-y-6 md:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pt-1">
-                <WorkHead p={lead} i={0} featured />
-                <WorkBody p={lead} featured />
-              </div>
-            </article>
-          </Reveal>
-        </li>
-        {rest.map((p, k) => {
-          const flip = k % 2 === 1;
-          return (
-            <li key={p.slug}>
-              <Reveal>
-                <article aria-labelledby={`p-${p.slug}`} className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-16">
-                  <VisualPanel p={p} className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`} />
-                  <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
-                    <WorkHead p={p} i={k + 1} />
-                    <WorkBody p={p} />
-                  </div>
-                </article>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ul>
+      <Reveal>
+        <PhoneDeck projects={deck} />
+      </Reveal>
+      {notInDeck.length > 0 && (
+        <p className="mt-10 text-center text-muted">
+          Also built:{" "}
+          {notInDeck.map((p, k) => (
+            <span key={p.slug}>
+              {k > 0 ? (k === notInDeck.length - 1 ? " and " : ", ") : null}
+              <a href={`/work/${p.slug}/`} className="font-semibold text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink">{p.name}</a> ({p.category.charAt(0).toLowerCase() + p.category.slice(1)})
+            </span>
+          ))}
+          .
+        </p>
+      )}
     </section>
   );
 }

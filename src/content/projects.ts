@@ -10,6 +10,8 @@ export type Project = {
   highlights: string[];
   features: { title: string; text: string }[];
   tint: string; // muted brand tint for the card background
+  pastel?: string; // soft brand pastel behind the homepage phone deck details
+  deckScreen?: Shot; // phone-shaped screen for the homepage deck, when the project has no phone shots
   tech?: string[]; // technologies used; shown on the case study once added
   installs?: string; // public Google Play install count, shown only where it helps
   link?: { label: string; href: string; store?: boolean };
@@ -36,6 +38,8 @@ export const projects: Project[] = [
       { title: "Team visibility", text: "Business dashboards, campaigns and partners, plus customer portal access." },
     ],
     tint: "#F4EEDB",
+    pastel: "#FBEFC8", // Mindspark gold
+    deckScreen: { src: "/img/crm-phone", alt: "CRM lead status chart, application and conversion totals, and recent activity", kind: "phone", w: 767, h: 1660 },
     link: { label: "Visit the live CRM", href: "https://crm.mindsparkedutech.com/" },
     shots: [
       browser("crm-gallery-dashboard", "CRM dashboard with school, revenue, student and lead reports", "Dashboard"),
@@ -59,6 +63,7 @@ export const projects: Project[] = [
       { title: "Plans and content", text: "Free and premium access, subscriptions, and management of stories, users and feedback." },
     ],
     tint: "#ECE9F4",
+    pastel: "#ECE4FD", // SPOKI purple
     link: { label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=com.spokiai", store: true },
     shots: [
       phone("spoki-gallery-1", "SPOKI home with stories and speaking practice", "Home"),
@@ -82,6 +87,7 @@ export const projects: Project[] = [
       { title: "Member services", text: "Assistance and education relief screens, with QR scanning in the app." },
     ],
     tint: "#F3E7DA",
+    pastel: "#E1EAFA", // Mandal royal blue
     installs: "1K+",
     link: { label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=app.patan.jainmandal.shree_patan_jain_mandal", store: true },
     shots: [
