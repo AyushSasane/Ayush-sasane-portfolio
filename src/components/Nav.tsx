@@ -9,7 +9,6 @@ import { TalkLink } from "./TalkLink";
 const links = [
   { href: "/#work", label: "Work" },
   { href: "/#services", label: "Services" },
-  { href: "/#process", label: "Process" },
   { href: "/#about", label: "About" },
   { href: "/#faq", label: "FAQ" },
 ];
@@ -19,6 +18,20 @@ const socialIcon = { GitHub: GitHubIcon, LinkedIn: LinkedInIcon } as const;
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+
+  // Underline the link for the section in view.
+  useEffect(() => {
+    const ids = links.map((l) => l.href.split("#")[1]);
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -40,38 +53,23 @@ export function Nav() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "border-b border-line bg-paper/85 backdrop-blur-md" : "bg-transparent"}`}>
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 md:h-20 md:px-10">
-        <Link href="/" className="font-display text-2xl font-extrabold tracking-tight">
-          Ayush<span className="text-accent-deep">.</span>
-        </Link>
-
+      <nav aria-label="Main" className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 md:h-20 md:px-10">
         <ul className="hidden items-center gap-8 text-[15px] font-medium lg:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="underline-offset-4 hover:underline">{l.label}</a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-2 md:gap-3">
-          <div className="hidden items-center gap-1 md:flex">
-            {site.socials.map((s) => {
-              const Icon = socialIcon[s.label as keyof typeof socialIcon];
-              return (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener" aria-label={s.label} className="grid size-10 place-items-center rounded-full hover:bg-ink/5">
-                  <Icon className="size-[18px]" />
+          {links.map((l) => {
+            const on = active === l.href.split("#")[1];
+            return (
+              <li key={l.href}>
+                <a href={l.href} aria-current={on ? "true" : undefined} className={`relative py-2 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-accent after:transition-transform after:duration-300 ${on ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"}`}>
+                  {l.label}
                 </a>
-              );
-            })}
-          </div>
-          <TalkLink
-            className="items-center gap-1.5 rounded-full bg-accent px-4 py-2.5 text-[15px] font-semibold text-ink transition-transform hover:-translate-y-0.5 md:px-5"
-          >
-            Let&rsquo;s talk <ArrowUpRight className="size-4" aria-hidden="true" />
-          </TalkLink>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="lg:hidden">
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-line lg:hidden"
+            className="grid size-11 place-items-center rounded-full bg-paper ring-1 ring-ink/10"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -80,6 +78,26 @@ export function Nav() {
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
+
+        <Link href="/" className="justify-self-center font-display text-2xl font-semibold tracking-tight">
+          Ayush<span className="text-accent">.</span>
+        </Link>
+
+        <div className="flex items-center justify-end gap-2 md:gap-3">
+          <div className="hidden items-center gap-1 md:flex">
+            {site.socials.map((s) => {
+              const Icon = socialIcon[s.label as keyof typeof socialIcon];
+              return (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener" aria-label={s.label} className="grid size-10 place-items-center rounded-full bg-paper/80 transition-colors hover:bg-ink hover:text-paper">
+                  <Icon className="size-[18px]" />
+                </a>
+              );
+            })}
+          </div>
+          <TalkLink className="group items-center gap-1.5 whitespace-nowrap rounded-full bg-paper px-4 py-2.5 text-[15px] font-semibold text-ink ring-1 ring-ink/10 transition-colors hover:bg-ink hover:text-paper md:px-5">
+            <span className="max-[359px]:sr-only">Contact me</span> <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </TalkLink>
+        </div>
       </nav>
 
       {open && (
@@ -87,7 +105,7 @@ export function Nav() {
           <ul className="flex flex-col">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-display text-4xl font-bold">
+                <a href={l.href} onClick={() => setOpen(false)} className="block border-b border-line py-4 font-display text-4xl font-semibold">
                   {l.label}
                 </a>
               </li>

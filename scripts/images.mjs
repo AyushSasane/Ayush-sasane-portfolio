@@ -42,3 +42,13 @@ for (const [name, c] of Object.entries(crops)) {
   if (c.jpg) await sharp(portrait).extract(c.box).resize({ width: c.jpg }).jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(OUT, `${name}-${c.jpg}.jpg`));
 }
 console.log("ok portrait");
+
+// Hero cut-out: Vision foreground mask of the same photo (made by scripts/cutout.swift), trimmed to the subject.
+{
+  const raw = path.join(SRC, "ayush-cutout-raw.png");
+  const trimmed = await sharp(raw).trim({ threshold: 1 }).png().toBuffer({ resolveWithObject: true });
+  for (const w of [560, 900]) {
+    await sharp(trimmed.data).resize({ width: w }).webp({ quality: 80, alphaQuality: 90 }).toFile(path.join(OUT, `ayush-cutout-${w}.webp`));
+  }
+  console.log("ok cutout", trimmed.info.width, trimmed.info.height);
+}

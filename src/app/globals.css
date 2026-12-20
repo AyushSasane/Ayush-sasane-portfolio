@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f3ee;
-  --color-surface: #ffffff;
+  --color-paper: #ffffff;
+  --color-surface: #f3f2f0;
   --color-ink: #111111;
   --color-muted: #5f5f5f;
   --color-line: rgb(17 17 17 / 0.1);
-  --color-accent: #ff5a1f;
+  --color-accent: #ff5f00;
+  --color-accent-light: #ff8f3f;
   --color-accent-deep: #c2410c;
-  --color-accent-soft: #ffe3d6;
-  --font-display: var(--font-cabinet), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 1.75rem;
+  --color-accent-soft: #fdd2b5;
+  --font-display: var(--font-bai), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-bai), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.5rem;
   --shadow-soft: 0 1px 0 rgb(17 17 17 / 0.04), 0 24px 60px -28px rgb(17 17 17 / 0.28);
 }
 
@@ -38,12 +39,18 @@ body {
   border-radius: 6px;
 }
 
-/* Faint hero grid with + marks, from the reference language. */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgb(17 17 17 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(17 17 17 / 0.06) 1px, transparent 1px);
-  background-size: calc(100% / 4) 100%, 100% calc(100% / 3);
+/* Hero portrait: the top half is open so the head rises freely, the bottom half is cut by the circle. */
+.portrait-mask {
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 61.6% no-repeat, radial-gradient(circle closest-side, #000 99.4%, transparent 100%) bottom / 100% 76.92% no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% 61.6% no-repeat, radial-gradient(circle closest-side, #000 99.4%, transparent 100%) bottom / 100% 76.92% no-repeat;
+}
+
+/* FAQ answers open and close smoothly where the browser supports it. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height 0.35s ease, content-visibility 0.35s allow-discrete; }
+  details[open]::details-content { height: auto; }
+  @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
 }
 
 .text-balance { text-wrap: balance; }

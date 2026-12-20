@@ -10,6 +10,7 @@ export type Project = {
   highlights: string[];
   features: { title: string; text: string }[];
   tint: string; // muted brand tint for the card background
+  tech?: string[]; // technologies used; shown on the case study once added
   installs?: string; // public Google Play install count, shown only where it helps
   link?: { label: string; href: string; store?: boolean };
   shots: Shot[];
