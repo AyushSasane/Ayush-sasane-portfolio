@@ -1,5 +1,8 @@
 export type Shot = { src: string; alt: string; caption?: string; kind: "phone" | "browser" | "banner"; w: number; h: number };
 
+/** One stop of a web project's homepage tour: a module tab and its screen. focus is the object-position used when the screen is cropped on phones. */
+export type TourStop = { label: string; text: string; shot: Shot; focus: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -11,8 +14,7 @@ export type Project = {
   features: { title: string; text: string }[];
   tint: string; // muted brand tint for the card background
   pastel?: string; // soft brand pastel behind the homepage phone deck details
-  homeShots?: Shot[]; // web projects: browser screens for the homepage feature row (front first)
-  homePhone?: Shot; // web projects with an app: a phone screen laid over the browser on the homepage
+  tour?: TourStop[]; // web software: tabbed tour of real screens on the homepage
   tech?: string[]; // technologies used; shown on the case study once added
   installs?: string; // public Google Play install count, shown only where it helps
   link?: { label: string; href: string; store?: boolean };
@@ -21,6 +23,7 @@ export type Project = {
 
 const phone = (base: string, alt: string, caption?: string): Shot => ({ src: `/img/${base}`, alt, caption, kind: "phone", w: 636, h: 1400 });
 const browser = (base: string, alt: string, caption?: string): Shot => ({ src: `/img/${base}`, alt, caption, kind: "browser", w: 1800, h: 978 });
+const web = (base: string, alt: string): Shot => ({ src: `/img/${base}`, alt, kind: "browser", w: 2000, h: 1093 });
 const smallPhone = (base: string, alt: string, caption?: string): Shot => ({ src: `/img/${base}`, alt, caption, kind: "phone", w: 264, h: 592 });
 const banner = (base: string, alt: string): Shot => ({ src: `/img/${base}`, alt, kind: "banner", w: 1600, h: 533 });
 
@@ -41,9 +44,12 @@ export const projects: Project[] = [
     ],
     tint: "#F4EEDB",
     pastel: "#FBEFC8", // Mindspark gold
-    homeShots: [
-      { src: "/img/crm-web-dashboard", alt: "CRM dashboard with schools, collections, students, applications and lead trends", kind: "browser", w: 2000, h: 1093 },
-      { src: "/img/crm-web-applications", alt: "CRM onboarding checklist for a school application, from MOU to student logins", kind: "browser", w: 2000, h: 1093 },
+    tour: [
+      { label: "Dashboard", text: "Schools, collections, enrolments and conversions in one view.", focus: "30% 0%", shot: web("crm-web-dashboard", "CRM dashboard with schools, collections, students, applications and lead trends") },
+      { label: "AI assistant", text: "Add a lead, log a call or record an expense by asking. Nothing saves until you confirm.", focus: "100% 0%", shot: web("crm-web-assistant", "CRM assistant panel with quick tasks such as adding a lead or logging a call") },
+      { label: "Leads", text: "Each school moves from new to converted, with calls, notes and follow-ups.", focus: "35% 0%", shot: web("crm-web-lead", "A school lead with its stage, touchpoints, next follow-up and contact details") },
+      { label: "Onboarding", text: "Six steps take a school from signed MOU to student logins.", focus: "80% 0%", shot: web("crm-web-applications", "School onboarding checklist from MOU to student logins, with payment status") },
+      { label: "Payroll", text: "Salaries, expenses and staff claims, with approvals flagged up front.", focus: "35% 0%", shot: web("crm-web-payroll", "Expenses and payroll overview with spend by category and items needing approval") },
     ],
     link: { label: "Visit the live CRM", href: "https://crm.mindsparkedutech.com/" },
     shots: [

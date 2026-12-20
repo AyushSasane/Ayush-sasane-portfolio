@@ -1,11 +1,12 @@
 import { ArrowUpRight, Mail, MessageCircle, Plus, Play } from "lucide-react";
 import { faqs, process, reasons, services, site, emailHref, whatsappHref } from "@/content/site";
 import { getProject, projects, type Project } from "@/content/projects";
-import { BrowserFrame, GitHubIcon, LinkedInIcon, PhoneFrame, SectionHead } from "./ui";
+import { GitHubIcon, LinkedInIcon, SectionHead } from "./ui";
 import { Reveal } from "./Reveal";
 import { ContactForm } from "./ContactForm";
 import ProcessMetronome from "./ProcessMetronome";
 import PhoneDeck, { type DeckProject } from "./PhoneDeck";
+import WebTour from "./WebTour";
 
 const shell = "mx-auto max-w-[1440px] px-5 md:px-10";
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -20,15 +21,15 @@ export function StoreLink({ href, label = "Google Play", className = "" }: { hre
 }
 
 /**
- * Web software leads as a big browser window (with a phone laid over it once a phone screen is added as homePhone).
- * Apps with phone screens go in the deck; the rest get a text link until their screens are in.
+ * Web software leads as a product tour of real screens. Apps with phone screens go in the deck;
+ * the rest get a text link until their screens are in.
  */
-const featured = projects.filter((p) => p.homeShots?.length);
+const featured = projects.filter((p) => p.tour?.length);
 const phoneShot = (p: Project) => p.shots.find((s) => s.kind === "phone");
 
 const deck: DeckProject[] = projects.flatMap((p) => {
   const shot = phoneShot(p);
-  if (p.homeShots?.length || !shot) return [];
+  if (p.tour?.length || !shot) return [];
   return [{
     name: p.name,
     type: p.category,
@@ -44,63 +45,7 @@ const deck: DeckProject[] = projects.flatMap((p) => {
     link: p.link && { label: p.link.store ? "Google Play" : "Live site", href: p.link.href, store: p.link.store },
   }];
 });
-const notInDeck = projects.filter((p) => !p.homeShots?.length && !phoneShot(p));
-
-function WebFeature({ p }: { p: Project }) {
-  const [front, back] = p.homeShots ?? [];
-  const caseStudy = `/work/${p.slug}/`;
-  const host = p.link && !p.link.store ? p.link.href.replace(/^https?:\/\//, "").replace(/\/$/, "") : null;
-  return (
-    <article aria-labelledby={`p-${p.slug}`} className="group">
-      <a href={caseStudy} tabIndex={-1} aria-hidden="true" className="block">
-        <div className="relative overflow-hidden rounded-[var(--radius-card)] transition-transform duration-500 ease-out group-hover:-translate-y-1" style={{ backgroundColor: p.pastel ?? p.tint }}>
-          <div className="aspect-[4/3] md:aspect-[16/8]" />
-          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-            {back && <BrowserFrame shot={back} sizes="(min-width: 768px) 46vw, 1px" className="absolute right-[4%] top-[13%] hidden w-[46%] md:block" />}
-            <BrowserFrame shot={front} sizes="(min-width: 768px) 62vw, 90vw" className="absolute left-[5%] top-[9%] w-[90%] md:w-[62%]" />
-            {p.homePhone && <PhoneFrame shot={p.homePhone} sizes="(min-width: 768px) 15vw, 28vw" className="absolute bottom-[-6%] right-[6%] w-[28%] md:w-[15%]" />}
-          </div>
-        </div>
-      </a>
-      <div className="mt-8 grid grid-cols-1 gap-x-16 gap-y-6 md:mt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <div>
-          <p className="text-sm font-medium text-muted">{p.category} · {p.platform}</p>
-          <h3 id={`p-${p.slug}`} className="mt-3 font-display text-[clamp(2.25rem,4.5vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.02em]">
-            <a href={caseStudy} className="hover:underline hover:decoration-2 hover:underline-offset-[6px]">{p.name}</a>
-          </h3>
-          <p className="mt-4 max-w-xl text-pretty text-lg text-ink/80">{p.summary}</p>
-        </div>
-        <div>
-          <ul className="space-y-2" aria-label="What it does">
-            {p.highlights.map((h) => (
-              <li key={h} className="flex gap-3">
-                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" />
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
-          {host && (
-            <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-              <span className="font-display text-3xl font-extrabold">Live</span>
-              <span className="min-w-0 break-all text-sm font-medium text-muted">{host}</span>
-            </p>
-          )}
-          <div className="mt-7 flex flex-wrap gap-2">
-            <a href={caseStudy} className="group/b inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-ink">
-              Case study<span className="sr-only">: {p.name}</span> <ArrowUpRight className="size-4 transition-transform group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" aria-hidden="true" />
-            </a>
-            {p.link && (
-              <a href={p.link.href} target="_blank" rel="noopener" className="group/b inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-sm font-semibold ring-1 ring-ink/15 transition-colors hover:ring-ink">
-                {p.link.store ? "Google Play" : "Live site"}<span className="sr-only">: {p.name}</span>
-                <ArrowUpRight className="size-4 transition-transform group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
+const notInDeck = projects.filter((p) => !p.tour?.length && !phoneShot(p));
 
 export function Work() {
   return (
@@ -115,7 +60,7 @@ export function Work() {
       </Reveal>
       {featured.map((p) => (
         <Reveal key={p.slug} className="mt-10 md:mt-12">
-          <WebFeature p={p} />
+          <WebTour p={p} />
         </Reveal>
       ))}
       <Reveal className="mt-16 md:mt-24">

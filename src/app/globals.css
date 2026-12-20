@@ -67,3 +67,8 @@ html:not(.intro-skip):not(.intro-done) #site-logo { visibility: hidden; animatio
 .intro { animation: intro-failsafe 0.4s ease 6s forwards; }
 @keyframes intro-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 @keyframes intro-show { to { visibility: visible; } }
+
+/* Web project tour: the active tab's progress bar, which also times the next screen. */
+@keyframes tour-progress { from { width: 0; } to { width: 100%; } }
+.tour-progress { animation: tour-progress linear both; }
+.tour-paused { animation-play-state: paused; }
