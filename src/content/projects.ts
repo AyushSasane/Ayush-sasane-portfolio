@@ -21,6 +21,7 @@ export type Project = {
 
 const phone = (base: string, alt: string, caption?: string): Shot => ({ src: `/img/${base}`, alt, caption, kind: "phone", w: 636, h: 1400 });
 const browser = (base: string, alt: string, caption?: string): Shot => ({ src: `/img/${base}`, alt, caption, kind: "browser", w: 1800, h: 978 });
+const smallPhone = (base: string, alt: string, caption?: string): Shot => ({ src: `/img/${base}`, alt, caption, kind: "phone", w: 264, h: 592 });
 const banner = (base: string, alt: string): Shot => ({ src: `/img/${base}`, alt, kind: "banner", w: 1600, h: 533 });
 
 export const projects: Project[] = [
@@ -133,7 +134,14 @@ export const projects: Project[] = [
       { title: "Profiles and accessibility", text: "Emergency contacts and user profiles, with account login and a multilingual mobile interface." },
     ],
     tint: "#F4E6DE",
-    shots: [banner("vahansetu-poster", "VahanSetu banner")],
+    pastel: "#FDE9DA", // VahanSetu orange
+    shots: [
+      smallPhone("vahansetu-gallery-1", "VahanSetu dashboard listing registered vehicles and their stickers", "Dashboard"),
+      smallPhone("vahansetu-gallery-2", "VahanSetu form to link a sticker to a vehicle", "Vehicle registration"),
+      smallPhone("vahansetu-gallery-3", "VahanSetu vehicle details with sticker status", "Vehicle details"),
+      smallPhone("vahansetu-gallery-4", "VahanSetu profile with account information", "Profile"),
+      banner("vahansetu-poster", "VahanSetu banner"),
+    ],
   },
 ];
 

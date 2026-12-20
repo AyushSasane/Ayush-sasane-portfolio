@@ -15,6 +15,9 @@ const sizes = {
   "-poster": [800, 1600],
   "spoki-gallery": [400, 800],
   "spjm-gallery": [400, 800],
+  // 264px-wide captures, so both sizes stay 264 wide. 1 and 4 have the tester's name, email and phone
+  // replaced with Ayush's in Poppins (the app's font) before they were saved here.
+  "vahansetu-gallery": [400, 800],
 };
 for (const file of await readdir(SRC)) {
   const key = Object.keys(sizes).find((k) => file.includes(k));
