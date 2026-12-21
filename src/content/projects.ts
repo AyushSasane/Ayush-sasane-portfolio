@@ -1,8 +1,5 @@
 export type Shot = { src: string; alt: string; caption?: string; kind: "phone" | "browser" | "banner"; w: number; h: number };
 
-/** One stop of a web project's homepage tour: a module tab and its screen. focus is the object-position used when the screen is cropped on phones. */
-export type TourStop = { label: string; text: string; shot: Shot; focus: string };
-
 export type Project = {
   slug: string;
   name: string;
@@ -13,8 +10,7 @@ export type Project = {
   highlights: string[];
   features: { title: string; text: string }[];
   tint: string; // muted brand tint for the card background
-  pastel?: string; // soft brand pastel behind the homepage phone deck details
-  tour?: TourStop[]; // web software: tabbed tour of real screens on the homepage
+  stageScreen?: Shot; // web software: the screen shown on the homepage stage's laptop
   tech?: string[]; // technologies used; shown on the case study once added
   installs?: string; // public Google Play install count, shown only where it helps
   link?: { label: string; href: string; store?: boolean };
@@ -43,13 +39,7 @@ export const projects: Project[] = [
       { title: "Team visibility", text: "Business dashboards, campaigns and partners, plus customer portal access." },
     ],
     tint: "#F4EEDB",
-    tour: [
-      { label: "Dashboard", text: "Schools, collections, enrolments and conversions in one view.", focus: "30% 0%", shot: web("crm-web-dashboard", "CRM dashboard with schools, collections, students, applications and lead trends") },
-      { label: "AI assistant", text: "Add a lead, log a call or record an expense by asking. Nothing saves until you confirm.", focus: "100% 0%", shot: web("crm-web-assistant", "CRM assistant panel with quick tasks such as adding a lead or logging a call") },
-      { label: "Leads", text: "Each school moves from new to converted, with calls, notes and follow-ups.", focus: "35% 0%", shot: web("crm-web-lead", "A school lead with its stage, touchpoints, next follow-up and contact details") },
-      { label: "Onboarding", text: "Six steps take a school from signed MOU to student logins.", focus: "80% 0%", shot: web("crm-web-applications", "School onboarding checklist from MOU to student logins, with payment status") },
-      { label: "Payroll", text: "Salaries, expenses and staff claims, with approvals flagged up front.", focus: "35% 0%", shot: web("crm-web-payroll", "Expenses and payroll overview with spend by category and items needing approval") },
-    ],
+    stageScreen: web("crm-web-dashboard", "CRM dashboard with schools, collections, students, applications and lead trends"),
     link: { label: "Visit the live CRM", href: "https://crm.mindsparkedutech.com/" },
     shots: [
       browser("crm-gallery-dashboard", "CRM dashboard with school, revenue, student and lead reports", "Dashboard"),
@@ -73,7 +63,6 @@ export const projects: Project[] = [
       { title: "Plans and content", text: "Free and premium access, subscriptions, and management of stories, users and feedback." },
     ],
     tint: "#ECE9F4",
-    pastel: "#ECE4FD", // SPOKI purple
     link: { label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=com.spokiai", store: true },
     shots: [
       phone("spoki-gallery-1", "SPOKI home with stories and speaking practice", "Home"),
@@ -97,7 +86,6 @@ export const projects: Project[] = [
       { title: "Member services", text: "Assistance and education relief screens, with QR scanning in the app." },
     ],
     tint: "#F3E7DA",
-    pastel: "#E1EAFA", // Mandal royal blue
     installs: "1K+",
     link: { label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=app.patan.jainmandal.shree_patan_jain_mandal", store: true },
     shots: [
@@ -139,7 +127,6 @@ export const projects: Project[] = [
       { title: "Profiles and accessibility", text: "Emergency contacts and user profiles, with account login and a multilingual mobile interface." },
     ],
     tint: "#F4E6DE",
-    pastel: "#FDE9DA", // VahanSetu orange
     shots: [
       smallPhone("vahansetu-gallery-1", "VahanSetu dashboard listing registered vehicles and their stickers", "Dashboard"),
       smallPhone("vahansetu-gallery-2", "VahanSetu form to link a sticker to a vehicle", "Vehicle registration"),

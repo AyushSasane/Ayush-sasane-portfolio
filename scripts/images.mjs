@@ -11,7 +11,7 @@ await mkdir(OUT, { recursive: true });
 // Screenshots and banners: WebP at a few widths.
 const sizes = {
   "crm-gallery": [800, 1600],
-  "crm-web": [800, 1600, 2000], // homepage CRM row, from Safari captures with the browser bar cropped off
+  "crm-web": [800, 1600], // homepage stage laptop, from Safari captures with the browser bar cropped off
   "-poster": [800, 1600],
   "spoki-gallery": [400, 800],
   "spjm-gallery": [400, 800],

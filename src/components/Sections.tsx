@@ -1,12 +1,11 @@
 import { ArrowUpRight, Mail, MessageCircle, Plus, Play } from "lucide-react";
 import { faqs, process, reasons, services, site, emailHref, whatsappHref } from "@/content/site";
-import { getProject, projects, type Project } from "@/content/projects";
+import { getProject } from "@/content/projects";
 import { GitHubIcon, LinkedInIcon, SectionHead } from "./ui";
 import { Reveal } from "./Reveal";
 import { ContactForm } from "./ContactForm";
 import ProcessMetronome from "./ProcessMetronome";
-import PhoneDeck, { type DeckProject } from "./PhoneDeck";
-import WebTour from "./WebTour";
+import ProjectStage, { type StageProject } from "./ProjectStage";
 
 const shell = "mx-auto max-w-[1440px] px-5 md:px-10";
 const num = (i: number) => String(i + 1).padStart(2, "0");
@@ -21,36 +20,43 @@ export function StoreLink({ href, label = "Google Play", className = "" }: { hre
 }
 
 /**
- * Web software leads as a product tour of real screens. Apps with phone screens go in the deck;
- * the rest get a text link until their screens are in.
+ * The homepage stage, built from content/projects.ts. Order and the short dock labels live here; screens come from
+ * each project's phone shots (centre, left, right). A project with no phone shots gets neutral placeholders until
+ * its screens are added, never its logo banner.
  */
-const featured = projects.filter((p) => p.tour?.length);
-const phoneShot = (p: Project) => p.shots.find((s) => s.kind === "phone");
+const stageOrder: { slug: string; short: string; text: string; screens?: [number, number, number] }[] = [
+  { slug: "shri-patan-jain-mandal", short: "SPJM", text: "A community app with member profiles, family records, events and a digital member ID.", screens: [0, 1, 2] },
+  { slug: "spoki", short: "SPOKI", text: "An English speaking app where learners practise with an AI coach, stories and quizzes.", screens: [0, 1, 2] },
+  { slug: "mindspark-crm", short: "Mindspark CRM", text: "A CRM that runs leads, school onboarding, payments and payroll." },
+  { slug: "purana-bazar", short: "Purana Bazar", text: "A machinery marketplace with listings, buyer enquiries and admin approval." },
+  { slug: "vahansetu", short: "VahanSetu", text: "Scan the QR sticker on a vehicle to send its owner a notification.", screens: [0, 1, 2] },
+];
 
-const deck: DeckProject[] = projects.flatMap((p) => {
-  const shot = phoneShot(p);
-  if (p.tour?.length || !shot) return [];
+const stageProjects: StageProject[] = stageOrder.flatMap(({ slug, short, text, screens }) => {
+  const p = getProject(slug);
+  if (!p) return [];
+  const phones = p.shots.filter((s) => s.kind === "phone");
+  const pick = screens && phones.length >= 3 ? (screens.map((i) => `${phones[i].src}-800.webp`) as [string, string, string]) : undefined;
   return [{
     name: p.name,
+    short,
+    icon: `/img/icons/${p.slug}.svg`,
     type: p.category,
     platform: p.platform,
-    // Only public numbers: the Google Play install count.
-    stat: p.installs ? `${p.installs} installs` : undefined,
-    text: p.summary,
-    screen: `${shot.src}-800.webp`,
-    screenSet: `${shot.src}-400.webp 400w, ${shot.src}-800.webp 800w`,
-    screenAlt: shot.alt,
-    bg: p.pastel ?? p.tint,
+    // Only public facts: the Google Play install count, or that the web app is live.
+    stat: p.installs ? `${p.installs} installs` : p.link && !p.link.store ? "Live" : undefined,
+    text,
+    screens: pick,
+    web: p.stageScreen ? { dashboard: `${p.stageScreen.src}-1600.webp` } : undefined,
     caseStudy: `/work/${p.slug}/`,
-    link: p.link && { label: p.link.store ? "Google Play" : "Live site", href: p.link.href, store: p.link.store },
+    link: p.link && { label: p.link.store ? "Google Play" : "Live site", href: p.link.href },
   }];
 });
-const notInDeck = projects.filter((p) => !p.tour?.length && !phoneShot(p));
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className={`${shell} py-20 md:py-28`}>
-      <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="work" aria-labelledby="work-title" className={`${shell} pb-16 pt-6 md:pb-24 md:pt-8`}>
+      <Reveal className="flex flex-col gap-x-4 gap-y-2 md:flex-row md:items-end md:justify-between">
         <h2 id="work-title" className="font-display text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-none tracking-[-0.02em]">
           Latest projects
         </h2>
@@ -58,26 +64,9 @@ export function Work() {
           <span className="inline-block">5 apps built</span> <span className="text-accent">·</span> <span className="inline-block">3 live on Google Play</span> <span className="text-accent">·</span> <span className="inline-block">1 live web CRM</span>
         </p>
       </Reveal>
-      {featured.map((p) => (
-        <Reveal key={p.slug} className="mt-10 md:mt-12">
-          <WebTour p={p} />
-        </Reveal>
-      ))}
-      <Reveal className="mt-16 md:mt-24">
-        <PhoneDeck projects={deck} />
+      <Reveal className="mt-5 md:mt-6">
+        <ProjectStage projects={stageProjects} />
       </Reveal>
-      {notInDeck.length > 0 && (
-        <p className="mt-10 text-center text-muted">
-          Also built:{" "}
-          {notInDeck.map((p, k) => (
-            <span key={p.slug}>
-              {k > 0 ? (k === notInDeck.length - 1 ? " and " : ", ") : null}
-              <a href={`/work/${p.slug}/`} className="font-semibold text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink">{p.name}</a> ({p.category.charAt(0).toLowerCase() + p.category.slice(1)})
-            </span>
-          ))}
-          .
-        </p>
-      )}
     </section>
   );
 }

@@ -1,0 +1,264 @@
+/* Flat and light, matching the site: warm grey stage, black type, orange only in the timer line.
+   Only opacity and transform animate, so switching stays on the compositor and never shifts the layout. */
+.stage {
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --orange: var(--color-accent);
+  --bg: var(--color-surface);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  /* the heading above and the fixed nav take about 230px; the stage gets the rest of the screen */
+  height: clamp(480px, calc(100svh - 230px), 720px);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- details: every project's text sits in one grid cell, so the height never changes ---------- */
+.info {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  align-items: center;
+  padding: clamp(24px, 3.4vw, 44px);
+  padding-bottom: 112px;
+}
+.slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(6px);
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.slide.cur {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity 0.35s ease 0.08s, transform 0.5s var(--ease) 0.08s, visibility 0s;
+}
+.meta { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.stat { color: var(--ink); white-space: nowrap; }
+.dot { color: var(--muted); }
+.title { margin: 0; font-family: var(--font-display); font-size: clamp(34px, 4.2vw, 56px); line-height: 0.95; letter-spacing: -0.02em; font-weight: 800; overflow-wrap: anywhere; }
+.text { margin: 0; max-width: 40ch; color: rgb(17 17 17 / 0.8); text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid rgb(17 17 17 / 0.18);
+  background: var(--color-paper);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.btn:hover { border-color: var(--ink); }
+.btn:active { transform: scale(0.97); }
+.dark { background: var(--ink); border-color: var(--ink); color: var(--color-paper); }
+.dark:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+.arrow { width: 16px; height: 16px; flex: none; transition: translate 0.2s; }
+.btn:hover .arrow { translate: 2px -2px; }
+
+/* ---------- devices: one scene per project, stacked; the active one fans in ---------- */
+.devices { position: relative; padding-bottom: 90px; user-select: none; -webkit-user-select: none; }
+.scene {
+  position: absolute;
+  inset: 0 0 90px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+.scene.cur { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s; }
+
+.phone {
+  --pw: min(205px, 16vw, calc((100svh - 340px) * 0.478));
+  position: absolute;
+  width: var(--pw);
+  aspect-ratio: 540 / 1128;
+  border-radius: calc(var(--pw) * 0.15);
+  background: #1a1a1a;
+  padding: calc(var(--pw) * 0.028);
+  box-shadow: 0 28px 44px -30px rgb(0 0 0 / 0.45);
+  transition: transform 0.75s var(--ease);
+  will-change: transform;
+}
+.scr {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--pw, 200px) * 0.125);
+  overflow: hidden;
+  background: #fff;
+  position: relative;
+}
+.scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #e9e7e3;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+  padding: 8px;
+}
+
+/* resting (hidden) positions: folded together, so the fan opens when the scene arrives */
+.p0 { z-index: 3; transform: translateY(-2%) scale(0.96); }
+.p1 { z-index: 2; transform: translate(-22%, 2%) rotate(-3deg) scale(0.86); }
+.p2 { z-index: 2; transform: translate(22%, 2%) rotate(3deg) scale(0.86); }
+.cur .p0 { transform: translateY(-4%); }
+.cur .p1 { transform: translate(-60%, 2%) rotate(-8deg) scale(0.88); }
+.cur .p2 { transform: translate(60%, 2%) rotate(8deg) scale(0.88); }
+
+/* web products: the full screen in a laptop, with a phone in front when there is one */
+.laptop {
+  position: absolute;
+  width: min(500px, 38vw);
+  transform: translateY(3%) scale(0.96);
+  transition: transform 0.75s var(--ease);
+  will-change: transform;
+}
+.cur .laptop { transform: translate(-6%, -4%); }
+.solo .laptop { width: min(620px, 45vw); }
+.solo.cur .laptop { transform: translateY(-4%); }
+.lid { border-radius: 14px 14px 0 0; background: #1a1a1a; padding: 2%; padding-bottom: 2.6%; }
+/* same ratio as the screenshot, so the whole screen shows with nothing cropped */
+.lid .scr { aspect-ratio: 2000 / 1093; height: auto; border-radius: 5px; }
+.lid .scr img { object-fit: contain; object-position: center; }
+.base { position: relative; height: 12px; margin: 0 -7%; border-radius: 2px 2px 14px 14px; background: linear-gradient(#e2e0dc, #c9c6c0); }
+.base::after { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 5px; translate: -50% 0; border-radius: 0 0 6px 6px; background: #b8b5ae; }
+.front { z-index: 3; transform: translate(105%, 16%) scale(0.5); }
+.cur .front { transform: translate(110%, 12%) scale(0.58); }
+
+/* ---------- dock: fixed size, so it never slides around ---------- */
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.88);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.3);
+  backdrop-filter: blur(10px);
+}
+.app {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 62px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.app:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px rgb(17 17 17 / 0.12);
+  opacity: 0.78;
+  filter: saturate(0.75);
+  transform: translateY(-2px);
+  transition: opacity 0.25s, filter 0.25s, transform 0.3s var(--ease);
+}
+.icon img { width: 100%; height: 100%; display: block; }
+.app:hover .icon { opacity: 1; filter: none; }
+.app:active .icon { transform: translateY(-2px) scale(0.92); transition-duration: 0.1s; }
+.on .icon { opacity: 1; filter: none; transform: translateY(-4px); box-shadow: 0 8px 16px -8px rgb(0 0 0 / 0.45); }
+.bar { position: absolute; left: 50%; bottom: 3px; width: 22px; height: 3px; translate: -50% 0; border-radius: 3px; background: rgb(17 17 17 / 0.12); overflow: hidden; opacity: 0; transition: opacity 0.2s; }
+.on .bar { opacity: 1; }
+.bar i { display: block; width: 100%; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.on .bar i:not(.run) { transform: scaleX(1); }
+.bar i.run { background: var(--orange); animation-name: fill; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes fill { to { transform: scaleX(1); } }
+.tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--color-paper);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s, translate 0.2s var(--ease);
+}
+@media (hover: hover) {
+  .app:hover .tip, .app:focus-visible .tip { opacity: 1; translate: -50% 0; }
+}
+
+/* ---------- phones: devices on top, details, dock at the bottom; all in one screen ---------- */
+@media (max-width: 860px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    /* nav, heading and spacing above take about 240px on phones */
+    height: calc(100svh - 240px);
+    min-height: 500px;
+    max-height: 760px;
+    border-radius: 24px;
+  }
+  .devices { order: -1; flex: 1 1 auto; min-height: 0; padding: 0; container-type: size; }
+  .scene { inset: 0; }
+  .phone { --pw: min(38cqw, 38cqh); }
+  .cur .p0 { transform: translateY(2%); }
+  .cur .p1 { transform: translate(-58%, 6%) rotate(-8deg) scale(0.86); }
+  .cur .p2 { transform: translate(58%, 6%) rotate(8deg) scale(0.86); }
+  .laptop { width: min(76cqw, 120cqh); }
+  .cur .laptop { transform: translate(-9%, 0); }
+  .solo .laptop { width: min(80cqw, 130cqh); }
+  .solo.cur .laptop { transform: translateY(2%); }
+  .cur .front { transform: translate(98%, 14%) scale(0.56); }
+  .info { flex: none; padding: 4px 18px 96px; align-items: start; }
+  .slide { gap: 6px; }
+  .meta { font-size: 13px; }
+  .title { font-size: clamp(26px, 7.4vw, 34px); }
+  .text { font-size: 15px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .row { margin-top: 4px; flex-wrap: nowrap; }
+  .btn { padding: 0 16px; }
+  .dock { bottom: 12px; gap: 2px; }
+  .app { width: 50px; height: 54px; }
+  .icon { width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone, .laptop, .slide, .slide.cur, .scene, .scene.cur, .icon, .arrow, .tip { transition: none; }
+}
