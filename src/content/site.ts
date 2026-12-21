@@ -18,10 +18,9 @@ export const site = {
   whatsapp: "919881802434",
   whatsappMessage: "Hi Ayush, I have an app idea I'd like to discuss.",
   cvUrl: "https://ayushsasane-portfolio.netlify.app/Ayush-Sasane-Portfolio.pdf",
-  // TODO: replace these placeholder links with your real profiles.
   socials: [
-    { label: "GitHub", href: "https://github.com/your-username" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/your-profile" },
+    { label: "GitHub", href: "https://github.com/AyushSasane" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ayush-sasane-909135215/" },
   ],
   // Free access key from web3forms.com, made with your email. Until it is set, the contact form opens a pre-filled email instead.
   web3formsKey: "",

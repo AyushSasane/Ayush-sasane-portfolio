@@ -54,6 +54,7 @@ const jsonLd = {
       image: `${site.url}/img/ayush-portrait-800.jpg`,
       address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "IN" },
       knowsAbout: site.stack,
+      sameAs: site.socials.map((s) => s.href),
     },
     {
       "@type": "ProfessionalService",
